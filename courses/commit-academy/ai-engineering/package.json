@@ -12,18 +12,19 @@
 		"test:vercel": "node --env-file=.env src/models/vercel.ts",
 		"lab:01": "node --env-file=.env src/labs/01/llm-call.ts",
 		"lab:02": "node --env-file=.env src/labs/02/cli.ts",
-		"lab:03": "node --env-file=.env src/labs/03/openai.securecall.ts"
+		"lab:03": "node --env-file=.env src/labs/03/openai.securecall.ts",
+		"lab:04": "node --env-file=.env src/labs/04/presentation/app.ts"
 	},
 	"devDependencies": {
 		"@types/node": "26.6.6",
 		"typescript": "7.0.2",
-		"vite": "8.3.6"
+		"vite": "8.3.8"
 	},
 	"dependencies": {
-		"@ai-sdk/openai-compatible": "3.0.87",
-		"@anthropic-ai/sdk": "1.7.0",
-		"ai": "7.0.166",
-		"openai": "7.55.0",
+		"@ai-sdk/openai-compatible": "3.0.94",
+		"@anthropic-ai/sdk": "1.13.0",
+		"ai": "7.0.181",
+		"openai": "7.63.0",
 		"zod": "4.6.7"
 	}
 }
