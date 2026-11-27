@@ -16,15 +16,17 @@
 		"lab:04": "node --env-file=.env src/labs/04/presentation/app.ts"
 	},
 	"devDependencies": {
-		"@types/node": "26.6.6",
+		"@types/node": "26.6.11",
 		"typescript": "7.0.2",
-		"vite": "8.3.8"
+		"vite": "8.4.0"
 	},
 	"dependencies": {
-		"@ai-sdk/openai-compatible": "3.0.94",
-		"@anthropic-ai/sdk": "1.13.0",
-		"ai": "7.0.181",
-		"openai": "7.63.0",
+		"@ai-sdk/openai-compatible": "3.0.96",
+		"@anthropic-ai/sdk": "1.14.0",
+		"@langchain/core": "1.5.1",
+		"ai": "7.0.183",
+		"langchain": "1.6.8",
+		"openai": "7.65.0",
 		"zod": "4.6.7"
 	}
 }
