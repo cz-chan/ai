@@ -22,7 +22,7 @@ updated: 2026-11-23
 
 Understood that one zod schema yields two types: `z.input` (before `parse`,
 `.default()` fields may be missing) and `z.infer` (after `parse`, defaults filled).
-`InputLLMRequest` types the client's public function; `LLMRequest` types `LLMAdapter`.
+`RawLLMRequest` types the client's public function; `LLMRequest` types `LLMAdapter`.
 No code written (user only wanted the concept); reviewed whiteboard and type notes.
 
 ## Log
