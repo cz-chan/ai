@@ -13,7 +13,8 @@
 		"lab:01": "node --env-file=.env src/labs/01/llm-call.ts",
 		"lab:02": "node --env-file=.env src/labs/02/cli.ts",
 		"lab:03": "node --env-file=.env src/labs/03/openai.securecall.ts",
-		"lab:04": "node --env-file=.env src/labs/04/presentation/app.ts"
+		"lab:04": "node --env-file=.env src/labs/04/presentation/app.ts",
+		"lab:05:example": "node --env-file=.env src/labs/05/example/02-langchain.ts"
 	},
 	"devDependencies": {
 		"@types/node": "26.6.11",
@@ -24,6 +25,7 @@
 		"@ai-sdk/openai-compatible": "3.0.96",
 		"@anthropic-ai/sdk": "1.14.0",
 		"@langchain/core": "1.5.1",
+		"@langchain/openai": "1.8.5",
 		"ai": "7.0.183",
 		"langchain": "1.6.8",
 		"openai": "7.65.0",
