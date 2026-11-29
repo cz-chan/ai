@@ -145,6 +145,12 @@ const result = await agent.invoke({
 
 try {
 	console.log(result.structuredResponse);
+	/*
+		el structuredResponse es la respuesta que me da el agente en el formato que yo quiero
+		pero si queires ver todo el mensaje tienes uqe usar el result.message y ahí te dará
+		tanto la respuesta que esperas como todo lo que pasa por detrás y que langchain está 
+		manejando
+	*/
 } catch (error) {
 	console.log(error);
 }
