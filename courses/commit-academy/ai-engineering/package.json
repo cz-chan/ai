@@ -14,10 +14,11 @@
 		"lab:02": "node --env-file=.env src/labs/02/cli.ts",
 		"lab:03": "node --env-file=.env src/labs/03/openai.securecall.ts",
 		"lab:04": "node --env-file=.env src/labs/04/presentation/app.ts",
-		"lab:05:example": "node --env-file=.env src/labs/05/example/02-langchain.ts"
+		"lab:05:example": "node --env-file=.env src/labs/05/example/05-langchain.ts"
 	},
 	"devDependencies": {
 		"@types/node": "26.6.11",
+		"@types/pg": "8.23.1",
 		"typescript": "7.0.2",
 		"vite": "8.4.0"
 	},
@@ -29,6 +30,7 @@
 		"ai": "7.0.183",
 		"langchain": "1.6.8",
 		"openai": "7.65.0",
+		"pg": "8.23.1",
 		"zod": "4.6.7"
 	}
 }
