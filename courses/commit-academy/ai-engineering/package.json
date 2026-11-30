@@ -14,7 +14,7 @@
 		"lab:02": "node --env-file=.env src/labs/02/cli.ts",
 		"lab:03": "node --env-file=.env src/labs/03/openai.securecall.ts",
 		"lab:04": "node --env-file=.env src/labs/04/presentation/app.ts",
-		"lab:05:example": "node --env-file=.env src/labs/05/example/05-langchain.ts"
+		"lab:05:example": "node --env-file=.env src/labs/05/example/06-langchain.ts"
 	},
 	"devDependencies": {
 		"@types/node": "26.6.11",
