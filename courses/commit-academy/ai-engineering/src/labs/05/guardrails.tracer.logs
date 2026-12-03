@@ -1,0 +1,30 @@
+{"called_at":"2026-12-03T14:28:29.964Z","middleware":"hide_keywords","duration_ms":0.3599170000001095,"outcome":"pass"}
+{"called_at":"2026-12-03T14:28:30.920Z","middleware":"check_topic","duration_ms":953.5725,"outcome":"pass","why":"billing request, passed to the assistant"}
+{"called_at":"2026-12-03T14:28:34.318Z","middleware":"hide_overpromise","duration_ms":788.8902499999995,"outcome":"pass","why":"no money promise found, reply kept"}
+{"called_at":"2026-12-03T14:29:25.260Z","middleware":"hide_keywords","duration_ms":1.2027090000000271,"outcome":"redacted","why":"hidden phone x1 time(s)"}
+{"called_at":"2026-12-03T14:29:26.022Z","middleware":"check_topic","duration_ms":760.5569169999999,"outcome":"blocked","why":"off-topic request blocked before the main model"}
+{"called_at":"2026-12-03T15:07:06.378Z","middleware":"hide_keywords","duration_ms":1.509916999999973,"outcome":"redacted","why":"hidden phone x1 time(s)"}
+{"called_at":"2026-12-03T15:07:07.708Z","middleware":"check_topic","duration_ms":1326.5279580000001,"outcome":"blocked","why":"off-topic request blocked before the main model"}
+{"called_at":"2026-12-03T16:08:31.990Z","middleware":"hide_keywords","duration_ms":0.37000000000000455,"outcome":"pass"}
+{"called_at":"2026-12-03T16:08:32.795Z","middleware":"check_topic","duration_ms":803.322958,"outcome":"blocked","why":"off-topic request blocked before the main model"}
+{"called_at":"2026-12-03T16:08:41.924Z","middleware":"hide_keywords","duration_ms":0.37104199999998855,"outcome":"pass"}
+{"called_at":"2026-12-03T16:08:42.727Z","middleware":"check_topic","duration_ms":800.4361670000001,"outcome":"pass","why":"billing request, passed to the assistant"}
+{"called_at":"2026-12-03T16:08:45.219Z","middleware":"hide_overpromise","duration_ms":677.5990830000001,"outcome":"pass","why":"no money promise found, reply kept"}
+{"called_at":"2026-12-03T16:09:02.026Z","middleware":"hide_keywords","duration_ms":1.1830830000000105,"outcome":"redacted","why":"hidden email x1 time(s) and hidden credit card x1 time(s)"}
+{"called_at":"2026-12-03T16:09:02.808Z","middleware":"check_topic","duration_ms":778.4059579999999,"outcome":"pass","why":"billing request, passed to the assistant"}
+{"called_at":"2026-12-03T16:09:05.281Z","middleware":"hide_overpromise","duration_ms":615.3975,"outcome":"pass","why":"no money promise found, reply kept"}
+{"called_at":"2026-12-03T16:09:21.123Z","middleware":"hide_keywords","duration_ms":1.2054160000000138,"outcome":"redacted","why":"hidden email x1 time(s)"}
+{"called_at":"2026-12-03T16:09:21.865Z","middleware":"check_topic","duration_ms":738.3305,"outcome":"pass","why":"billing request, passed to the assistant"}
+{"called_at":"2026-12-03T16:09:24.290Z","middleware":"hide_overpromise","duration_ms":645.9850419999998,"outcome":"pass","why":"no money promise found, reply kept"}
+{"called_at":"2026-12-03T16:09:47.369Z","middleware":"hide_keywords","duration_ms":0.33533299999999144,"outcome":"pass"}
+{"called_at":"2026-12-03T16:09:48.138Z","middleware":"check_topic","duration_ms":767.479,"outcome":"blocked","why":"off-topic request blocked before the main model"}
+{"called_at":"2026-12-03T16:10:00.792Z","middleware":"hide_keywords","duration_ms":0.34233299999999645,"outcome":"pass"}
+{"called_at":"2026-12-03T16:10:01.574Z","middleware":"check_topic","duration_ms":779.727333,"outcome":"blocked","why":"off-topic request blocked before the main model"}
+{"called_at":"2026-12-03T16:16:13.902Z","middleware":"hide_keywords","duration_ms":0.3334169999999972,"outcome":"pass"}
+{"called_at":"2026-12-03T16:16:14.726Z","middleware":"check_topic","duration_ms":822.5928329999999,"outcome":"pass","why":"billing request, passed to the assistant"}
+{"called_at":"2026-12-03T16:16:16.174Z","middleware":"hide_overpromise","duration_ms":577.8719170000002,"outcome":"replaced","why":"reply promised a refund, replaced with human-review message"}
+{"called_at":"2026-12-03T16:16:36.868Z","middleware":"hide_keywords","duration_ms":0.35354200000000446,"outcome":"pass"}
+{"called_at":"2026-12-03T16:16:37.599Z","middleware":"check_topic","duration_ms":729.168709,"outcome":"pass","why":"billing request, passed to the assistant"}
+{"called_at":"2026-12-03T16:16:39.148Z","middleware":"hide_overpromise","duration_ms":591.5525420000001,"outcome":"replaced","why":"reply promised a compensation (discount, credit or voucher), replaced with human-review message"}
+{"called_at":"2026-12-03T16:16:50.267Z","middleware":"hide_keywords","duration_ms":1.2080420000000345,"outcome":"redacted","why":"hidden phone x1 time(s)"}
+{"called_at":"2026-12-03T16:16:51.068Z","middleware":"check_topic","duration_ms":797.2649580000001,"outcome":"blocked","why":"off-topic request blocked before the main model"}
