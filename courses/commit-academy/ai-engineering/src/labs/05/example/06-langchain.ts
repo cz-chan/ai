@@ -147,6 +147,7 @@ try {
 			],
 		},
 		// este es el máximo de pasos que va a poder hacer el agente para realizar la tarea. por defecto son 25
+		//  es el parámetro que actúa como 'interruptor de emergencia' para evitar que un agente entre en un bucle infinito de llamadas a tools
 		{ recursionLimit: 10 },
 	);
 

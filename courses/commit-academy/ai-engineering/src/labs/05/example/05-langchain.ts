@@ -6,6 +6,8 @@ const db = new pg.Pool({ connectionString: process.env.DATABASE_URL });
 
 const generateUUID = tool(() => crypto.randomUUID(), {
 	name: "generateUUID",
+	// las descriptions de las tools son útiles para que el LLM la use para decidir cuándo
+	// invocar la tool durante la conversación
 	description: "create a unique uuid for the user",
 	schema: z.object({
 		uuid: z.uuid().meta({ description: "the uuid for the user" }),
