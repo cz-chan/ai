@@ -1,0 +1,22 @@
+{
+	"dev": [
+		{
+			"cv": "Desarrolladora backend con 5 años de experiencia. Python (Django, FastAPI), PostgreSQL y Redis. Diseño de APIs REST para una fintech.",
+			"category": "APTO"
+		},
+		{
+			"cv": "Ingeniero de software. 4 años como backend developer usando Python y Flask. Experiencia con Docker y AWS Lambda.",
+			"category": "APTO"
+		}
+	],
+	"holdout": [
+		{
+			"cv": "Backend engineer with 6 years of experience building REST APIs in Python (FastAPI, Django). AWS and Terraform.",
+			"category": "APTO"
+		},
+		{
+			"cv": "Desarrollador.",
+			"category": "DENEGAR"
+		}
+	]
+}
