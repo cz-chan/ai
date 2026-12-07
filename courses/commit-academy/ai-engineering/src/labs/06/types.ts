@@ -91,8 +91,3 @@ export type ReviwerProps = {
 	promptVersion: PromptsVersion;
 	cv: string;
 };
-
-export type TableBuilder = (
-	reviwerProps: ReviwerProps,
-	threshold: number,
-) => TableSchema[];
