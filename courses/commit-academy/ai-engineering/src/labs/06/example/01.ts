@@ -247,45 +247,7 @@ const MODELS_TO_COMPARE = [
 	...(envs.GROQ_API_KEY ? GROQ_MODELS : []),
 ];
 
-//? paso 10: ejeciciones
-
-// los HECHOS que están en el cv SÍ se pueden afirmar como exactos
-async function testFacts(model: BaseChatModel) {
-	const result = await askModel(
-		model,
-		"Marta Ruiz. 5 años de experiencia con NodeJS",
-	);
-
-	assert.equal(result.name, "Marta Ruiz");
-	assert.equal(result.yearsOfExperience, 5);
-}
-
-// el texto linbre comple PROPIEDADES, no una frase exacta
-async function textFreeText(model: BaseChatModel) {
-	const result = await askModel(
-		model,
-		"Marta Ruiz. 5 años de experiencia con NodeJS",
-	);
-
-	assert.ok(result.reason.length > 0);
-	assert.ok(result.reason.length < 300);
-}
-
-async function testStability(model: BaseChatModel) {
-	const cv = "Ana Gil. 10 años de experiencia con AWS y REACT";
-	const decision = await Promise.all(
-		[1, 2, 3].map(() => askModel(model, cv).then((r) => r.decision)),
-	);
-	const votesForApproved = decision.filter(
-		(decision) => decision === "APPROVED",
-	).length;
-
-	console.log(`    votos: ${decision.join(", ")}`);
-	assert.ok(
-		votesForApproved >= 2,
-		`solo ${votesForApproved} de 3 dieron APPROVED`,
-	);
-}
+//? paso 10: ejecuciones
 
 async function testComparePrompts() {
 	const v1 = await measure(BASE_MODEL, "v1", promptV1);
