@@ -5,10 +5,6 @@
 			"category": "APTO"
 		},
 		{
-			"cv": "Ingeniero de software. 4 años como backend developer usando Python y Flask. Experiencia con Docker y AWS Lambda.",
-			"category": "APTO"
-		},
-		{
 			"cv": "7 años de experiencia en backend. Empecé con Java y los últimos 3 años trabajo con Python y Celery en sistemas de colas.",
 			"category": "APTO"
 		},
@@ -37,10 +33,6 @@
 			"category": "REVISAR"
 		},
 		{
-			"cv": "Programadora backend con 1 año y medio usando Python y Django en una startup de logística.",
-			"category": "REVISAR"
-		},
-		{
 			"cv": "Desarrollador backend con 2 años en PHP (Laravel) y 6 meses en Go. APIs REST y MySQL.",
 			"category": "REVISAR"
 		},
@@ -54,10 +46,6 @@
 		},
 		{
 			"cv": "Recién graduado en Ingeniería Informática. Prácticas de 4 meses haciendo una API en Python.",
-			"category": "DENEGAR"
-		},
-		{
-			"cv": "Diseñadora gráfica con 8 años de experiencia en Adobe Illustrator y Figma. Sin experiencia en programación.",
 			"category": "DENEGAR"
 		},
 		{

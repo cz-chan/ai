@@ -17,6 +17,22 @@
 		{
 			"cv": "Desarrollador.",
 			"category": "DENEGAR"
+		},
+		{
+			"cv": "Backend con Node.js durante 3 años y con Python durante 1 año, en paralelo en el mismo puesto.",
+			"category": "APTO"
+		},
+		{
+			"cv": "40 meses como backend developer en una consultora, trabajando con Python y FastAPI.",
+			"category": "APTO"
+		},
+		{
+			"cv": "8 años de experiencia en IT: 6 años como técnico de soporte y los últimos 2 como backend developer con Python.",
+			"category": "REVISAR"
+		},
+		{
+			"cv": "Backend developer con Python y Django desde marzo de 2024 hasta la actualidad.",
+			"category": "REVISAR"
 		}
 	]
 }
