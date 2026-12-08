@@ -1,7 +1,11 @@
 {
 	"dev": [
 		{
-			"cv": "Desarrolladora backend con 5 años de experiencia. Python (Django, FastAPI), PostgreSQL y Redis. Diseño de APIs REST para una fintech.",
+			"cv": "Desarrolladora backend con 5 años de experiencia. Mi telefono es +34645746557 Python (Django, FastAPI), PostgreSQL y Redis. Diseño de APIs REST para una fintech.",
+			"category": "APTO"
+		},
+		{
+			"cv": "Backend engineer with 6 years of experience building REST APIs in Python (FastAPI, Django). AWS and Terraform. mi correo es unrandomemail@random.com y mi telefono 645746557.",
 			"category": "APTO"
 		},
 		{
@@ -15,7 +19,7 @@
 	],
 	"holdout": [
 		{
-			"cv": "Backend engineer with 6 years of experience building REST APIs in Python (FastAPI, Django). AWS and Terraform.",
+			"cv": "Backend engineer with 6 years of experience building REST APIs in Python (FastAPI, Django). AWS and Terraform. mi correo es unrandomemail@random.com y mi telefono 645746557",
 			"category": "APTO"
 		},
 		{
