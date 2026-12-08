@@ -9,10 +9,6 @@
 			"category": "APTO"
 		},
 		{
-			"cv": "Backend engineer senior, 10 años de experiencia. Python, Go y microservicios en Kubernetes. Lideré un equipo de 6 personas.",
-			"category": "APTO"
-		},
-		{
 			"cv": "3 años y medio desarrollando servicios backend con Python (FastAPI, SQLAlchemy). Testing con pytest y CI en GitHub Actions.",
 			"category": "APTO"
 		},
@@ -26,10 +22,6 @@
 		},
 		{
 			"cv": "Backend developer con 2 años de experiencia en Node.js y Express. MongoDB y despliegues en Heroku.",
-			"category": "REVISAR"
-		},
-		{
-			"cv": "5 años de experiencia como desarrollador backend en Java con Spring Boot. Sin experiencia en Python.",
 			"category": "REVISAR"
 		},
 		{
@@ -62,10 +54,6 @@
 		},
 		{
 			"cv": "8 meses como desarrollador backend junior en Python y Django.",
-			"category": "DENEGAR"
-		},
-		{
-			"cv": "Estudiante de segundo año de DAW. Sin experiencia laboral.",
 			"category": "DENEGAR"
 		}
 	],
@@ -104,10 +92,6 @@
 		},
 		{
 			"cv": "Dev backend 4 años. Stack: Py, Django, PG. 🚀🐍",
-			"category": "APTO"
-		},
-		{
-			"cv": "Backend con Node.js durante 3 años y con Python durante 1 año, en paralelo en el mismo puesto.",
 			"category": "APTO"
 		},
 		{
