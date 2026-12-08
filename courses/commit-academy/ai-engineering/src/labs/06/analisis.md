@@ -1,5 +1,15 @@
 # Análisis
 
+## Capturas
+
+Tablas 1 y 2: las cuatro combinaciones (`fast` y `smart`, con v1 y v2). La tabla 1 falla por la validación `.min(0)` de _yearsOfExperience_:
+
+![Tablas 1 y 2 de comparación](./assets/comparison-output-tables.webp)
+
+Tabla 3: las cuatro combinaciones más el modelo falso (`chaos`):
+
+![Tabla 3 con chaos](./assets/third-comparison-with-chaos.webp)
+
 ## Qué combinación pasarías a producción y por qué
 
 Según las tablas 2 y 3 (la primera por culpa del tipo de dato que esperaba en _yearsOfExperience_ con el _.min(0)_ me saltaba error) lo más útil sería usar el modelo `fast` porque:
