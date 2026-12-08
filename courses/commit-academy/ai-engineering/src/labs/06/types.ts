@@ -26,7 +26,11 @@ export type PromptsVersion = z.infer<typeof promptsVersion>;
 export const dataset = Object.keys(datasets) as DatasetNames[];
 
 // modelos disponibles para el lab
-export const availableLabModels = llmModelNames.extract(["fast", "smart"]);
+export const availableLabModels = llmModelNames.extract([
+	"fast",
+	"smart",
+	"chaos",
+]);
 export type AvailableModels = z.infer<typeof availableLabModels>;
 
 export const threshold = z.enum(["✅", "❌"]).meta({
@@ -71,10 +75,21 @@ export const decisionSchema = z.object({
 		description:
 			"Candidate's full name as written in the CV. Use 'No especificado' if the CV does not include it.",
 	}),
-	yearsOfExperience: z.number().min(0).meta({
-		description:
-			"Total years of backend experience stated in the CV, rounded down to a whole number. Use 0 if there is none.",
-	}),
+	yearsOfExperience: z
+		.number()
+		/*
+		.min(0) -> puede resultar como error porque se traduce a z.number().min(0) → { "type": "number", "minimum": 0 }
+		y como la pasarela del curso (litellm) reenvía la petición a un proveedor real. Según el error, en esos casos 
+		el proveedor era Bedrock, este solo admite una parte de JSON Schema para structured output. Las restricciones 
+		numéricas como minimum no están en esa parte, así que rechaza la petición entera con un 400 antes de llamar al modelo
+
+		esto SOLO pasaba A VECES porque la pasarela no envía siempre al mismo proveedor: unos aceptan minimum y 
+		otros, como Bedrock, no.
+	*/
+		.meta({
+			description:
+				"Total years of backend experience stated in the CV, rounded down to a whole number. Use 0 if there is none.",
+		}),
 	decision: z.string().meta({
 		description:
 			"Screening verdict for the candidate, based only on years of backend experience and the languages used. The 3 options are: 'APTO': >= 3 years of backend experience with Python. 'REVISAR': 1-3 years of backend, or backend experience with another language. 'DENEGAR': < 1 year of backend experience.",
