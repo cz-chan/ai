@@ -112,7 +112,7 @@ export const logger = async (params: InputLoggerSchema) => {
 	const parsedData = JSON.stringify(
 		logSchema.parse({
 			...params,
-			called_at: new Date().toISOString(),
+			called_at: new Date().toISOString(), // el .omit es par poder poner aquí la called_at y no donde se usa el logger
 		}),
 	);
 
