@@ -13,5 +13,5 @@ export const envs = {
 	GROQ_API_KEY: getString("GROQ_API_KEY"),
 	GROQ_BASE_URL: getString("GROQ_BASE_URL"),
 	QDRANT_API_KEY: getString("QDRANT_API_KEY"),
-	QDRANT_CLUSTER_ENDPOINT: getString("QDRANT_CLUSTER_ENDPOINT"),
+	QDRANT_URL: getString("QDRANT_URL"),
 } as const;
