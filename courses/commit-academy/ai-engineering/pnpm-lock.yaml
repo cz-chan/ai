@@ -16,13 +16,16 @@ importers:
         version: 1.18.0(zod@4.6.7)
       '@langchain/core':
         specifier: 1.5.3
-        version: 1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7))
+        version: 1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7))
       '@langchain/openai':
         specifier: 1.8.7
-        version: 1.8.7(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7)))
+        version: 1.8.7(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7)))(undici@7.29.1)
+      '@langchain/qdrant':
+        specifier: 1.0.3
+        version: 1.0.3(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7)))(typescript@7.0.2)
       '@langchain/textsplitters':
         specifier: 1.0.2
-        version: 1.0.2(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7)))
+        version: 1.0.2(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7)))
       ai:
         specifier: 7.1.3
         version: 7.1.3(zod@4.6.7)
@@ -31,10 +34,10 @@ importers:
         version: 1.6.0
       langchain:
         specifier: 1.6.11
-        version: 1.6.11(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7)))(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7))
+        version: 1.6.11(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7)))(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7))
       openai:
         specifier: 7.71.0
-        version: 7.71.0(zod@4.6.7)
+        version: 7.71.0(undici@7.29.1)(zod@4.6.7)
       pg:
         specifier: 8.23.1
         version: 8.23.1
@@ -133,6 +136,12 @@ packages:
   '@langchain/protocol@0.0.21':
     resolution: {integrity: sha512-HJS8Cd5GJ437MIrCnbrPHx0FJcluyOk5HdZzD081ap4SBzfWpAj/6AtI7fqpNSMo6VZEoEdaN9fIts8R0XR1AQ==}
 
+  '@langchain/qdrant@1.0.3':
+    resolution: {integrity: sha512-b8EqhGpltjUvFfzk+NM03jfB20+HAWKylQU+k68BUkIvaW38F7cLoz90cJWWHrg9Ritv+bL5y2hchDm365z7bA==}
+    engines: {node: '>=20'}
+    peerDependencies:
+      '@langchain/core': ^1.1.47
+
   '@langchain/textsplitters@1.0.2':
     resolution: {integrity: sha512-UNCmlyFIRlRfVxqpmcRsp1jQrscnIVVqRKrrjFF2wHHq+VGTv+VDkGZLyEVUopJfHIdaiXfOKlSrROQui7VLFA==}
     engines: {node: '>=20'}
@@ -145,6 +154,16 @@ packages:
 
   '@oxc-project/types@0.161.0':
     resolution: {integrity: sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==}
+
+  '@qdrant/js-client-rest@1.20.0':
+    resolution: {integrity: sha512-NhvW4z3rbxYc1e+ksHci5hE8vNBpbi5YoB7z3dzaVcskM2el7O/exNg5fclAN+G5MXn/TRx2Rcie8YTXo2YQdg==}
+    engines: {node: '>=22.0.0'}
+    peerDependencies:
+      typescript: '>=4.7'
+
+  '@qdrant/openapi-typescript-fetch@1.2.6':
+    resolution: {integrity: sha512-oQG/FejNpItrxRHoyctYvT3rwGZOnK4jr3JdppO/c78ktDvkWiPXPHNsrDf33K9sZdRb6PR7gi4noIapu5q4HA==}
+    engines: {node: '>=18.0.0', pnpm: '>=8'}
 
   '@rolldown/binding-android-arm-eabi@1.4.0':
     resolution: {integrity: sha512-XvouOmCwiV6erLhn4u3gtzT3RE/tXmtG+0HS4r7t1sbUmSLzK4ZUsi8/dexfb/jGEgmjdh+9vWjsOz6pjpHw0Q==}
@@ -711,6 +730,10 @@ packages:
   undici-types@8.9.0:
     resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
+  undici@7.29.1:
+    resolution: {integrity: sha512-RYONW2MeafgYlkVOKYKkA/Ag7BmXqgIWCa8t1m0JcxrQg9pI9lEqRhAOruOBCbAohOa/gkCF+iPi9hrgvTzu6Q==}
+    engines: {node: '>=20.18.1'}
+
   vite@8.4.2:
     resolution: {integrity: sha512-d4dCHvfwICKgIMhjM/z7jeDck0b8i/Wx+gXXKNPeJ/kWiwssd8b0euHVSV1AXPJfnT/WcTIaxsueWBemexUpzw==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -800,12 +823,12 @@ snapshots:
 
   '@cfworker/json-schema@4.1.8': {}
 
-  '@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7))':
+  '@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7))':
     dependencies:
       '@cfworker/json-schema': 4.1.8
       '@standard-schema/spec': 1.1.0
       js-tiktoken: 1.0.21
-      langsmith: 0.14.5(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7))
+      langsmith: 0.14.5(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7))
       mustache: 4.2.0
       p-queue: 6.6.2
       zod: 4.6.7
@@ -817,23 +840,23 @@ snapshots:
       - openai
       - ws
 
-  '@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7)))':
+  '@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7)))':
     dependencies:
-      '@langchain/core': 1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7))
+      '@langchain/core': 1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7))
 
-  '@langchain/langgraph-sdk@1.17.0(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7)))':
+  '@langchain/langgraph-sdk@1.17.0(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7)))':
     dependencies:
-      '@langchain/core': 1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7))
+      '@langchain/core': 1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7))
       '@langchain/protocol': 0.0.21
       '@types/json-schema': 7.0.15
       p-queue: 9.3.5
       p-retry: 7.1.1
 
-  '@langchain/langgraph@1.7.7(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7)))(zod@4.6.7)':
+  '@langchain/langgraph@1.7.7(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7)))(zod@4.6.7)':
     dependencies:
-      '@langchain/core': 1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7))
-      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7)))
-      '@langchain/langgraph-sdk': 1.17.0(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7)))
+      '@langchain/core': 1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7))
+      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7)))
+      '@langchain/langgraph-sdk': 1.17.0(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7)))
       '@langchain/protocol': 0.0.21
       '@standard-schema/spec': 1.1.0
       zod: 4.6.7
@@ -841,11 +864,11 @@ snapshots:
       - react
       - react-dom
 
-  '@langchain/openai@1.8.7(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7)))':
+  '@langchain/openai@1.8.7(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7)))(undici@7.29.1)':
     dependencies:
-      '@langchain/core': 1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7))
+      '@langchain/core': 1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7))
       js-tiktoken: 1.0.21
-      openai: 7.71.0(zod@4.6.7)
+      openai: 7.71.0(undici@7.29.1)(zod@4.6.7)
       zod: 4.6.7
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-node'
@@ -857,14 +880,29 @@ snapshots:
 
   '@langchain/protocol@0.0.21': {}
 
-  '@langchain/textsplitters@1.0.2(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7)))':
+  '@langchain/qdrant@1.0.3(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7)))(typescript@7.0.2)':
     dependencies:
-      '@langchain/core': 1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7))
+      '@langchain/core': 1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7))
+      '@qdrant/js-client-rest': 1.20.0(typescript@7.0.2)
+    transitivePeerDependencies:
+      - typescript
+
+  '@langchain/textsplitters@1.0.2(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7)))':
+    dependencies:
+      '@langchain/core': 1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7))
       js-tiktoken: 1.0.21
 
   '@opentelemetry/api@1.10.0': {}
 
   '@oxc-project/types@0.161.0': {}
+
+  '@qdrant/js-client-rest@1.20.0(typescript@7.0.2)':
+    dependencies:
+      '@qdrant/openapi-typescript-fetch': 1.2.6
+      typescript: 7.0.2
+      undici: 7.29.1
+
+  '@qdrant/openapi-typescript-fetch@1.2.6': {}
 
   '@rolldown/binding-android-arm-eabi@1.4.0':
     optional: true
@@ -1039,12 +1077,12 @@ snapshots:
 
   json-schema@0.4.0: {}
 
-  langchain@1.6.11(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7)))(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7)):
+  langchain@1.6.11(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7)))(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7)):
     dependencies:
-      '@langchain/core': 1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7))
-      '@langchain/langgraph': 1.7.7(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7)))(zod@4.6.7)
-      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7)))
-      langsmith: 0.14.5(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7))
+      '@langchain/core': 1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7))
+      '@langchain/langgraph': 1.7.7(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7)))(zod@4.6.7)
+      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7)))
+      langsmith: 0.14.5(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7))
       zod: 4.6.7
     transitivePeerDependencies:
       - '@modelcontextprotocol/sdk'
@@ -1056,12 +1094,12 @@ snapshots:
       - react-dom
       - ws
 
-  langsmith@0.14.5(@opentelemetry/api@1.10.0)(openai@7.71.0(zod@4.6.7)):
+  langsmith@0.14.5(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7)):
     dependencies:
       p-queue: 6.6.2
     optionalDependencies:
       '@opentelemetry/api': 1.10.0
-      openai: 7.71.0(zod@4.6.7)
+      openai: 7.71.0(undici@7.29.1)(zod@4.6.7)
 
   lightningcss-android-arm64@1.33.0:
     optional: true
@@ -1119,8 +1157,9 @@ snapshots:
   napi-windows-process-start-time@0.1.0:
     optional: true
 
-  openai@7.71.0(zod@4.6.7):
+  openai@7.71.0(undici@7.29.1)(zod@4.6.7):
     optionalDependencies:
+      undici: 7.29.1
       zod: 4.6.7
 
   p-finally@1.0.0: {}
@@ -1262,6 +1301,8 @@ snapshots:
       '@typescript/typescript-win32-x64': 7.0.2
 
   undici-types@8.9.0: {}
+
+  undici@7.29.1: {}
 
   vite@8.4.2(@types/node@26.6.11):
     dependencies:
