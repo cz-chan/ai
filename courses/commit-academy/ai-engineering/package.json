@@ -15,23 +15,25 @@
 		"lab:03": "node --env-file=.env src/labs/03/openai.securecall.ts",
 		"lab:04": "node --env-file=.env src/labs/04/presentation/app.ts",
 		"lab:05": "node --env-file=.env src/labs/05/assistant.ts",
-		"lab:06": "node --env-file=.env src/labs/06/testing.ts"
+		"lab:06": "node --env-file=.env src/labs/06/testing.ts",
+		"lab:07": "node --env-file=.env src/labs/07/example/01/01.ts"
 	},
 	"devDependencies": {
 		"@types/node": "26.6.11",
 		"@types/pg": "8.23.1",
 		"typescript": "7.0.2",
-		"vite": "8.4.0"
+		"vite": "8.4.2"
 	},
 	"dependencies": {
-		"@ai-sdk/openai-compatible": "3.0.96",
-		"@anthropic-ai/sdk": "1.14.0",
-		"@langchain/core": "1.5.1",
-		"@langchain/openai": "1.8.5",
-		"ai": "7.0.183",
+		"@ai-sdk/openai-compatible": "3.0.102",
+		"@anthropic-ai/sdk": "1.18.0",
+		"@langchain/core": "1.5.3",
+		"@langchain/openai": "1.8.7",
+		"@langchain/textsplitters": "1.0.2",
+		"ai": "7.1.3",
 		"groq-sdk": "1.6.0",
-		"langchain": "1.6.8",
-		"openai": "7.65.0",
+		"langchain": "1.6.11",
+		"openai": "7.71.0",
 		"pg": "8.23.1",
 		"zod": "4.6.7"
 	}
