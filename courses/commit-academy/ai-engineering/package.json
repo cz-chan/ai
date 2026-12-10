@@ -16,7 +16,7 @@
 		"lab:04": "node --env-file=.env src/labs/04/presentation/app.ts",
 		"lab:05": "node --env-file=.env src/labs/05/assistant.ts",
 		"lab:06": "node --env-file=.env src/labs/06/testing.ts",
-		"lab:07": "node --env-file=.env src/labs/07/example/01/01.ts"
+		"lab:07": "node --env-file=.env src/labs/07/searching.ts"
 	},
 	"devDependencies": {
 		"@types/node": "26.6.11",
