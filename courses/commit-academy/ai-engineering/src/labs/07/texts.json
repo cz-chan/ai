@@ -1,0 +1,152 @@
+[
+	{
+		"id": 1,
+		"category": "technology",
+		"text": "Los lenguajes de programación permiten dar instrucciones precisas a un ordenador. Cada lenguaje tiene su propia sintaxis y está pensado para resolver ciertos tipos de problemas. Algunos, como Python, destacan por su legibilidad, mientras que otros, como C, ofrecen más control sobre el hardware. Aprender a programar consiste sobre todo en aprender a descomponer problemas en pasos pequeños."
+	},
+	{
+		"id": 2,
+		"category": "technology",
+		"text": "La inteligencia artificial aprende patrones a partir de grandes cantidades de datos. Los modelos de lenguaje, por ejemplo, se entrenan con millones de textos para predecir la siguiente palabra. Gracias a ello pueden resumir documentos, traducir idiomas o responder preguntas. Sin embargo, también pueden equivocarse y generar información que suena convincente pero es falsa."
+	},
+	{
+		"id": 3,
+		"category": "technology",
+		"text": "Un teléfono móvil moderno tiene más potencia de cálculo que los ordenadores que llevaron al ser humano a la Luna. En un solo dispositivo de bolsillo llevamos cámara, GPS, navegador web y cientos de aplicaciones. Esta miniaturización ha sido posible gracias al avance constante de los chips. Hoy el smartphone es la principal forma de acceso a internet para gran parte de la población mundial."
+	},
+	{
+		"id": 4,
+		"category": "technology",
+		"text": "La nube permite almacenar archivos en servidores remotos y acceder a ellos desde cualquier lugar con conexión a internet. Servicios de almacenamiento online sincronizan documentos y fotos entre varios dispositivos. Las empresas también usan la nube para alojar sus aplicaciones sin necesidad de mantener servidores propios. A cambio, dependen de la disponibilidad y la seguridad del proveedor."
+	},
+	{
+		"id": 5,
+		"category": "technology",
+		"text": "Las contraseñas largas y únicas protegen mejor nuestras cuentas frente a ataques. Reutilizar la misma clave en varios servicios es peligroso, porque una filtración puede comprometerlos todos. Los gestores de contraseñas ayudan a generar y recordar claves seguras. Activar la verificación en dos pasos añade una capa extra de protección muy recomendable."
+	},
+	{
+		"id": 6,
+		"category": "sports",
+		"text": "El fútbol es el deporte más seguido del mundo, con miles de millones de aficionados. Se juega entre dos equipos de once jugadores que intentan meter el balón en la portería rival. Competiciones como el Mundial paralizan países enteros durante semanas. Su sencillez, ya que basta con una pelota, explica en parte su enorme popularidad."
+	},
+	{
+		"id": 7,
+		"category": "sports",
+		"text": "Correr una maratón exige meses de entrenamiento y una buena planificación de la alimentación. La distancia oficial es de 42,195 kilómetros, y muchos corredores sufren el famoso muro hacia el kilómetro 30. Para evitarlo, es clave aumentar el volumen de entrenamiento de forma progresiva. También es importante hidratarse y tomar carbohidratos durante la carrera."
+	},
+	{
+		"id": 8,
+		"category": "sports",
+		"text": "En el baloncesto, cada canasta lanzada desde fuera de la línea de triple vale tres puntos. Los tiros libres valen un punto y el resto de canastas, dos. Cada equipo tiene cinco jugadores en pista y un tiempo limitado para lanzar en cada posesión. La NBA estadounidense es la liga más famosa y reúne a los mejores jugadores del mundo."
+	},
+	{
+		"id": 9,
+		"category": "sports",
+		"text": "La natación trabaja casi todos los músculos del cuerpo y es de bajo impacto para las articulaciones. Por eso se recomienda a personas con lesiones o problemas de espalda. Existen cuatro estilos principales: crol, espalda, braza y mariposa. Nadar con regularidad también mejora la capacidad pulmonar y la resistencia cardiovascular."
+	},
+	{
+		"id": 10,
+		"category": "sports",
+		"text": "El tenis se juega en pistas de tierra batida, hierba o superficie dura, y cada una cambia el ritmo del juego. En tierra batida la pelota bota más alta y lenta, lo que favorece los peloteos largos. En hierba, en cambio, la bola se desliza rápido y premia el saque y la volea. Los cuatro torneos de Grand Slam son los más prestigiosos del circuito."
+	},
+	{
+		"id": 11,
+		"category": "cooking",
+		"text": "La paella valenciana tradicional lleva arroz, pollo, conejo, judías verdes, garrofó y azafrán. Se cocina en una sartén ancha y poco profunda que da nombre al plato. El secreto está en no remover el arroz una vez añadido el caldo. Al final, la capa ligeramente tostada del fondo, llamada socarrat, es la parte más apreciada."
+	},
+	{
+		"id": 12,
+		"category": "cooking",
+		"text": "Para hacer pan casero solo necesitas harina, agua, sal y levadura. Tras amasar, hay que dejar reposar la masa para que fermente y aumente de volumen. Cuanto más larga es la fermentación, más sabor y mejor textura tiene el pan. Hornearlo con un poco de vapor ayuda a conseguir una corteza crujiente."
+	},
+	{
+		"id": 13,
+		"category": "cooking",
+		"text": "El aceite de oliva virgen extra es la base de la dieta mediterránea. Se obtiene exprimiendo aceitunas solo por procedimientos mecánicos, sin refinar. Es rico en grasas saludables y antioxidantes que benefician al corazón. Se puede usar tanto en crudo, para aliñar ensaladas, como para cocinar y freír."
+	},
+	{
+		"id": 14,
+		"category": "cooking",
+		"text": "Cocinar las verduras al vapor ayuda a conservar mejor sus vitaminas y minerales. Al hervirlas, muchos nutrientes se pierden en el agua de cocción. El vapor también mantiene el color y la textura crujiente de alimentos como el brócoli o las judías. Basta con una olla con rejilla y unos minutos de cocción."
+	},
+	{
+		"id": 15,
+		"category": "cooking",
+		"text": "El chocolate negro con alto porcentaje de cacao tiene menos azúcar que el chocolate con leche. Su sabor es más intenso y ligeramente amargo. El cacao procede de las semillas de un árbol tropical originario de América. Tomado con moderación, el chocolate negro aporta antioxidantes y minerales como el magnesio."
+	},
+	{
+		"id": 16,
+		"category": "travel",
+		"text": "Japón combina templos milenarios con ciudades llenas de rascacielos y luces de neón. En Kioto se pueden visitar santuarios y jardines tradicionales, mientras que Tokio es una metrópolis ultramoderna. El tren bala permite recorrer el país de forma rápida y puntual. La primavera, con los cerezos en flor, es una de las épocas más populares para visitarlo."
+	},
+	{
+		"id": 17,
+		"category": "travel",
+		"text": "Antes de viajar al extranjero conviene revisar si el pasaporte sigue vigente. Algunos países exigen que tenga al menos seis meses de validez desde la fecha de entrada. También es importante comprobar si se necesita visado o alguna vacuna. Contratar un seguro de viaje puede evitar muchos problemas en caso de enfermedad o pérdida de equipaje."
+	},
+	{
+		"id": 18,
+		"category": "travel",
+		"text": "Hacer el Camino de Santiago a pie es una de las rutas de peregrinación más famosas de Europa. Existen varios itinerarios, como el Camino Francés o el Camino del Norte, que terminan en Santiago de Compostela. Los peregrinos duermen en albergues y recorren unos veinte o treinta kilómetros al día. Para obtener la Compostela hay que caminar al menos los últimos cien kilómetros."
+	},
+	{
+		"id": 19,
+		"category": "travel",
+		"text": "Reservar vuelos con antelación suele salir más barato que comprarlos a última hora. Los precios de los billetes de avión cambian según la demanda, la temporada y el día de la semana. Usar comparadores y ser flexible con las fechas ayuda a encontrar mejores ofertas. Las aerolíneas de bajo coste cobran aparte servicios como el equipaje facturado o la elección de asiento."
+	},
+	{
+		"id": 20,
+		"category": "travel",
+		"text": "Las playas del Caribe son conocidas por su arena blanca y sus aguas cristalinas de color turquesa. Destinos como Cuba, República Dominicana o México reciben millones de turistas cada año. Además del sol, la zona ofrece arrecifes de coral ideales para hacer buceo y snorkel. La temporada de huracanes, entre junio y noviembre, conviene tenerla en cuenta al planificar el viaje."
+	},
+	{
+		"id": 21,
+		"category": "health",
+		"text": "Dormir entre siete y ocho horas diarias mejora la memoria y el estado de ánimo. Durante el sueño, el cerebro consolida lo aprendido y el cuerpo repara tejidos. La falta de descanso se asocia con irritabilidad, falta de concentración y más riesgo de enfermedades. Mantener horarios regulares y evitar pantallas antes de acostarse favorece un sueño de calidad."
+	},
+	{
+		"id": 22,
+		"category": "health",
+		"text": "Beber suficiente agua a lo largo del día ayuda a mantener el cuerpo hidratado. El agua regula la temperatura corporal y participa en la digestión y en la eliminación de toxinas. Las necesidades aumentan con el calor y con la actividad física. Señales como el dolor de cabeza o la orina oscura pueden indicar deshidratación."
+	},
+	{
+		"id": 23,
+		"category": "health",
+		"text": "Caminar treinta minutos al día reduce el riesgo de enfermedades cardiovasculares. Es una actividad sencilla, gratuita y apta para casi todas las edades. Además de fortalecer el corazón, ayuda a controlar el peso y mejora el estado de ánimo. Subir escaleras o ir andando al trabajo son formas fáciles de sumar pasos a la rutina."
+	},
+	{
+		"id": 24,
+		"category": "health",
+		"text": "La meditación y la respiración consciente ayudan a reducir el estrés y la ansiedad. Consisten en centrar la atención en el momento presente durante unos minutos. Practicarlas a diario puede mejorar la concentración y la calidad del sueño. Existen aplicaciones y ejercicios guiados que facilitan empezar sin experiencia previa."
+	},
+	{
+		"id": 25,
+		"category": "health",
+		"text": "Lavarse las manos con frecuencia es una de las mejores formas de prevenir infecciones. Hacerlo con agua y jabón durante al menos veinte segundos elimina gran parte de los gérmenes. Es especialmente importante antes de comer y después de ir al baño. Este gesto tan simple reduce la transmisión de resfriados, gripe y otras enfermedades."
+	},
+	{
+		"id": 26,
+		"category": "nature",
+		"text": "La selva amazónica es el bosque tropical más grande del planeta y alberga una enorme biodiversidad. En ella viven miles de especies de plantas, insectos, aves y mamíferos, muchas aún sin descubrir. Además, almacena grandes cantidades de carbono y ayuda a regular el clima global. La deforestación para la agricultura y la ganadería es su principal amenaza."
+	},
+	{
+		"id": 27,
+		"category": "nature",
+		"text": "Las abejas son esenciales para polinizar las plantas y los cultivos. Al ir de flor en flor transportan el polen que permite que se formen frutos y semillas. Una gran parte de los alimentos que consumimos depende de este trabajo. El uso de pesticidas y la pérdida de hábitats están provocando un descenso preocupante de sus poblaciones."
+	},
+	{
+		"id": 28,
+		"category": "nature",
+		"text": "Los océanos cubren más del setenta por ciento de la superficie de la Tierra. Absorben gran parte del calor y del dióxido de carbono de la atmósfera, por lo que son clave para el clima. Sus profundidades siguen siendo en gran medida desconocidas para la ciencia. La contaminación por plásticos y la sobrepesca ponen en riesgo a muchas especies marinas."
+	},
+	{
+		"id": 29,
+		"category": "nature",
+		"text": "En otoño, muchos árboles pierden sus hojas para ahorrar energía durante el invierno. Antes de caer, las hojas cambian de color porque la clorofila verde se descompone. Así aparecen tonos amarillos, naranjas y rojos que tiñen los bosques. Las hojas caídas se descomponen y aportan nutrientes al suelo para la siguiente primavera."
+	},
+	{
+		"id": 30,
+		"category": "nature",
+		"text": "Los volcanes expulsan lava, ceniza y gases cuando entran en erupción. Se forman en zonas donde el magma del interior de la Tierra consigue salir a la superficie. Algunas islas, como las Canarias o Hawái, tienen origen volcánico. Aunque las erupciones pueden ser destructivas, la ceniza volcánica también hace que los suelos sean muy fértiles."
+	}
+]
