@@ -70,20 +70,16 @@ const metadata = texts.map(({ category, id }) => {
 */
 const docs = await splitter.createDocuments(conetnt, metadata);
 
-const vectorStore = await QdrantVectorStore.fromDocuments(
-	docs,
-	embeddingModel,
-	{
-		url: LOCAL_QDRANT_URL,
-		collectionName: LOCAL_QDRANT_COLLECTION_NAME,
-		collectionConfig: {
-			vectors: {
-				size: EMBED_MODEL_DIMENSIONS,
-				distance: "Cosine", // esto me lo proporciona el enunciado
-			},
+const vectorStore = new QdrantVectorStore(embeddingModel, {
+	url: LOCAL_QDRANT_URL,
+	collectionName: LOCAL_QDRANT_COLLECTION_NAME,
+	collectionConfig: {
+		vectors: {
+			size: EMBED_MODEL_DIMENSIONS,
+			distance: "Cosine", // esto me lo proporciona el enunciado
 		},
 	},
-);
+});
 
 // esta linea la hago para eliminar información duplicada en el store de qdrant y después vulevo a llamar
 // la petición para que lo añada y así poder tener todo una única vez, sin duplicados, aunque testee
@@ -114,8 +110,6 @@ const questions: QuestionsSchema = {
 		"si tuviera un perro que se llamara Perro, podría decir que tengo un Perro perro o un perro Perro?",
 	],
 };
-
-const natureFilter: HobbyCategories = "nature";
 
 const filterByCategory = (category: HobbyCategories): FilterSchema => {
 	return {
@@ -171,7 +165,7 @@ const search = async (
 };
 
 // categorías para testear las llamadas: undefined = sin filtro
-const testCategories = [undefined, natureFilter];
+const testCategories: (HobbyCategories | undefined)[] = [undefined, "nature"];
 
 /*
 //* Buscar por significado. Dada una consulta, devuelve los 3 textos más similares y sus puntuaciones de similitud.
