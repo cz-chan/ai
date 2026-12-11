@@ -1,0 +1,407 @@
+[
+  {
+    "question": "cuánto vale un triple en baloncesto?",
+    "question_type": "with_keywords",
+    "search_mode": "only_vector",
+    "answers": [
+      {
+        "text": "En el baloncesto, cada canasta lanzada desde fuera de la línea de triple vale tres puntos. Los tiros libres valen un punto y el resto de canastas, dos. Cada equipo tiene cinco jugadores en pista y un tiempo limitado para lanzar en cada posesión. La NBA estadounidense es la liga más famosa y reúne a los mejores jugadores del mundo.",
+        "category": "sports",
+        "score": 0.6616694
+      },
+      {
+        "text": "Correr una maratón exige meses de entrenamiento y una buena planificación de la alimentación. La distancia oficial es de 42,195 kilómetros, y muchos corredores sufren el famoso muro hacia el kilómetro 30. Para evitarlo, es clave aumentar el volumen de entrenamiento de forma progresiva. También es importante hidratarse y tomar carbohidratos durante la",
+        "category": "sports",
+        "score": 0.5720485
+      },
+      {
+        "text": "carbohidratos durante la carrera.",
+        "category": "sports",
+        "score": 0.5698441
+      }
+    ]
+  },
+  {
+    "question": "cuánto vale un triple en baloncesto?",
+    "question_type": "with_keywords",
+    "search_mode": "filtered_vector",
+    "filter_by": "nature",
+    "answers": [
+      {
+        "text": "Los océanos cubren más del setenta por ciento de la superficie de la Tierra. Absorben gran parte del calor y del dióxido de carbono de la atmósfera, por lo que son clave para el clima. Sus profundidades siguen siendo en gran medida desconocidas para la ciencia. La contaminación por plásticos y la sobrepesca ponen en riesgo a muchas especies marinas.",
+        "category": "nature",
+        "score": 0.53547084
+      },
+      {
+        "text": "Las abejas son esenciales para polinizar las plantas y los cultivos. Al ir de flor en flor transportan el polen que permite que se formen frutos y semillas. Una gran parte de los alimentos que consumimos depende de este trabajo. El uso de pesticidas y la pérdida de hábitats están provocando un descenso preocupante de sus poblaciones.",
+        "category": "nature",
+        "score": 0.52157605
+      },
+      {
+        "text": "En otoño, muchos árboles pierden sus hojas para ahorrar energía durante el invierno. Antes de caer, las hojas cambian de color porque la clorofila verde se descompone. Así aparecen tonos amarillos, naranjas y rojos que tiñen los bosques. Las hojas caídas se descomponen y aportan nutrientes al suelo para la siguiente primavera.",
+        "category": "nature",
+        "score": 0.5120231
+      }
+    ]
+  },
+  {
+    "question": "qué ingredientes puede llevar una paella de conejo",
+    "question_type": "with_keywords",
+    "search_mode": "only_vector",
+    "answers": [
+      {
+        "text": "La paella valenciana tradicional lleva arroz, pollo, conejo, judías verdes, garrofó y azafrán. Se cocina en una sartén ancha y poco profunda que da nombre al plato. El secreto está en no remover el arroz una vez añadido el caldo. Al final, la capa ligeramente tostada del fondo, llamada socarrat, es la parte más apreciada.",
+        "category": "cooking",
+        "score": 0.705997
+      },
+      {
+        "text": "Para hacer pan casero solo necesitas harina, agua, sal y levadura. Tras amasar, hay que dejar reposar la masa para que fermente y aumente de volumen. Cuanto más larga es la fermentación, más sabor y mejor textura tiene el pan. Hornearlo con un poco de vapor ayuda a conseguir una corteza crujiente.",
+        "category": "cooking",
+        "score": 0.5856676
+      },
+      {
+        "text": "Las abejas son esenciales para polinizar las plantas y los cultivos. Al ir de flor en flor transportan el polen que permite que se formen frutos y semillas. Una gran parte de los alimentos que consumimos depende de este trabajo. El uso de pesticidas y la pérdida de hábitats están provocando un descenso preocupante de sus poblaciones.",
+        "category": "nature",
+        "score": 0.5830282
+      }
+    ]
+  },
+  {
+    "question": "qué ingredientes puede llevar una paella de conejo",
+    "question_type": "with_keywords",
+    "search_mode": "filtered_vector",
+    "filter_by": "nature",
+    "answers": [
+      {
+        "text": "Las abejas son esenciales para polinizar las plantas y los cultivos. Al ir de flor en flor transportan el polen que permite que se formen frutos y semillas. Una gran parte de los alimentos que consumimos depende de este trabajo. El uso de pesticidas y la pérdida de hábitats están provocando un descenso preocupante de sus poblaciones.",
+        "category": "nature",
+        "score": 0.5830282
+      },
+      {
+        "text": "En otoño, muchos árboles pierden sus hojas para ahorrar energía durante el invierno. Antes de caer, las hojas cambian de color porque la clorofila verde se descompone. Así aparecen tonos amarillos, naranjas y rojos que tiñen los bosques. Las hojas caídas se descomponen y aportan nutrientes al suelo para la siguiente primavera.",
+        "category": "nature",
+        "score": 0.55527866
+      },
+      {
+        "text": "Los volcanes expulsan lava, ceniza y gases cuando entran en erupción. Se forman en zonas donde el magma del interior de la Tierra consigue salir a la superficie. Algunas islas, como las Canarias o Hawái, tienen origen volcánico. Aunque las erupciones pueden ser destructivas, la ceniza volcánica también hace que los suelos sean muy fértiles.",
+        "category": "nature",
+        "score": 0.54322225
+      }
+    ]
+  },
+  {
+    "question": "cómo puedo hacer un pan casero?",
+    "question_type": "with_keywords",
+    "search_mode": "only_vector",
+    "answers": [
+      {
+        "text": "Para hacer pan casero solo necesitas harina, agua, sal y levadura. Tras amasar, hay que dejar reposar la masa para que fermente y aumente de volumen. Cuanto más larga es la fermentación, más sabor y mejor textura tiene el pan. Hornearlo con un poco de vapor ayuda a conseguir una corteza crujiente.",
+        "category": "cooking",
+        "score": 0.7915057
+      },
+      {
+        "text": "Las contraseñas largas y únicas protegen mejor nuestras cuentas frente a ataques. Reutilizar la misma clave en varios servicios es peligroso, porque una filtración puede comprometerlos todos. Los gestores de contraseñas ayudan a generar y recordar claves seguras. Activar la verificación en dos pasos añade una capa extra de protección muy recomendable.",
+        "category": "technology",
+        "score": 0.56766945
+      },
+      {
+        "text": "Cocinar las verduras al vapor ayuda a conservar mejor sus vitaminas y minerales. Al hervirlas, muchos nutrientes se pierden en el agua de cocción. El vapor también mantiene el color y la textura crujiente de alimentos como el brócoli o las judías. Basta con una olla con rejilla y unos minutos de cocción.",
+        "category": "cooking",
+        "score": 0.5585505
+      }
+    ]
+  },
+  {
+    "question": "cómo puedo hacer un pan casero?",
+    "question_type": "with_keywords",
+    "search_mode": "filtered_vector",
+    "filter_by": "nature",
+    "answers": [
+      {
+        "text": "La selva amazónica es el bosque tropical más grande del planeta y alberga una enorme biodiversidad. En ella viven miles de especies de plantas, insectos, aves y mamíferos, muchas aún sin descubrir. Además, almacena grandes cantidades de carbono y ayuda a regular el clima global. La deforestación para la agricultura y la ganadería es su principal amenaza.",
+        "category": "nature",
+        "score": 0.5456311
+      },
+      {
+        "text": "Los océanos cubren más del setenta por ciento de la superficie de la Tierra. Absorben gran parte del calor y del dióxido de carbono de la atmósfera, por lo que son clave para el clima. Sus profundidades siguen siendo en gran medida desconocidas para la ciencia. La contaminación por plásticos y la sobrepesca ponen en riesgo a muchas especies marinas.",
+        "category": "nature",
+        "score": 0.52723837
+      },
+      {
+        "text": "En otoño, muchos árboles pierden sus hojas para ahorrar energía durante el invierno. Antes de caer, las hojas cambian de color porque la clorofila verde se descompone. Así aparecen tonos amarillos, naranjas y rojos que tiñen los bosques. Las hojas caídas se descomponen y aportan nutrientes al suelo para la siguiente primavera.",
+        "category": "nature",
+        "score": 0.5228379
+      }
+    ]
+  },
+  {
+    "question": "de dónde viene la miel?",
+    "question_type": "similar_topic",
+    "search_mode": "only_vector",
+    "answers": [
+      {
+        "text": "Las abejas son esenciales para polinizar las plantas y los cultivos. Al ir de flor en flor transportan el polen que permite que se formen frutos y semillas. Una gran parte de los alimentos que consumimos depende de este trabajo. El uso de pesticidas y la pérdida de hábitats están provocando un descenso preocupante de sus poblaciones.",
+        "category": "nature",
+        "score": 0.55759513
+      },
+      {
+        "text": "Cocinar las verduras al vapor ayuda a conservar mejor sus vitaminas y minerales. Al hervirlas, muchos nutrientes se pierden en el agua de cocción. El vapor también mantiene el color y la textura crujiente de alimentos como el brócoli o las judías. Basta con una olla con rejilla y unos minutos de cocción.",
+        "category": "cooking",
+        "score": 0.54497063
+      },
+      {
+        "text": "El chocolate negro con alto porcentaje de cacao tiene menos azúcar que el chocolate con leche. Su sabor es más intenso y ligeramente amargo. El cacao procede de las semillas de un árbol tropical originario de América. Tomado con moderación, el chocolate negro aporta antioxidantes y minerales como el magnesio.",
+        "category": "cooking",
+        "score": 0.5443957
+      }
+    ]
+  },
+  {
+    "question": "de dónde viene la miel?",
+    "question_type": "similar_topic",
+    "search_mode": "filtered_vector",
+    "filter_by": "nature",
+    "answers": [
+      {
+        "text": "Las abejas son esenciales para polinizar las plantas y los cultivos. Al ir de flor en flor transportan el polen que permite que se formen frutos y semillas. Una gran parte de los alimentos que consumimos depende de este trabajo. El uso de pesticidas y la pérdida de hábitats están provocando un descenso preocupante de sus poblaciones.",
+        "category": "nature",
+        "score": 0.55759513
+      },
+      {
+        "text": "En otoño, muchos árboles pierden sus hojas para ahorrar energía durante el invierno. Antes de caer, las hojas cambian de color porque la clorofila verde se descompone. Así aparecen tonos amarillos, naranjas y rojos que tiñen los bosques. Las hojas caídas se descomponen y aportan nutrientes al suelo para la siguiente primavera.",
+        "category": "nature",
+        "score": 0.53268534
+      },
+      {
+        "text": "Los volcanes expulsan lava, ceniza y gases cuando entran en erupción. Se forman en zonas donde el magma del interior de la Tierra consigue salir a la superficie. Algunas islas, como las Canarias o Hawái, tienen origen volcánico. Aunque las erupciones pueden ser destructivas, la ceniza volcánica también hace que los suelos sean muy fértiles.",
+        "category": "nature",
+        "score": 0.52631986
+      }
+    ]
+  },
+  {
+    "question": "qué son las plantas caducifolias?",
+    "question_type": "similar_topic",
+    "search_mode": "only_vector",
+    "answers": [
+      {
+        "text": "Las playas del Caribe son conocidas por su arena blanca y sus aguas cristalinas de color turquesa. Destinos como Cuba, República Dominicana o México reciben millones de turistas cada año. Además del sol, la zona ofrece arrecifes de coral ideales para hacer buceo y snorkel. La temporada de huracanes, entre junio y noviembre, conviene tenerla en cuenta al",
+        "category": "travel",
+        "score": 0.56255305
+      },
+      {
+        "text": "Cocinar las verduras al vapor ayuda a conservar mejor sus vitaminas y minerales. Al hervirlas, muchos nutrientes se pierden en el agua de cocción. El vapor también mantiene el color y la textura crujiente de alimentos como el brócoli o las judías. Basta con una olla con rejilla y unos minutos de cocción.",
+        "category": "cooking",
+        "score": 0.56093675
+      },
+      {
+        "text": "En otoño, muchos árboles pierden sus hojas para ahorrar energía durante el invierno. Antes de caer, las hojas cambian de color porque la clorofila verde se descompone. Así aparecen tonos amarillos, naranjas y rojos que tiñen los bosques. Las hojas caídas se descomponen y aportan nutrientes al suelo para la siguiente primavera.",
+        "category": "nature",
+        "score": 0.5606462
+      }
+    ]
+  },
+  {
+    "question": "qué son las plantas caducifolias?",
+    "question_type": "similar_topic",
+    "search_mode": "filtered_vector",
+    "filter_by": "nature",
+    "answers": [
+      {
+        "text": "En otoño, muchos árboles pierden sus hojas para ahorrar energía durante el invierno. Antes de caer, las hojas cambian de color porque la clorofila verde se descompone. Así aparecen tonos amarillos, naranjas y rojos que tiñen los bosques. Las hojas caídas se descomponen y aportan nutrientes al suelo para la siguiente primavera.",
+        "category": "nature",
+        "score": 0.5606462
+      },
+      {
+        "text": "Las abejas son esenciales para polinizar las plantas y los cultivos. Al ir de flor en flor transportan el polen que permite que se formen frutos y semillas. Una gran parte de los alimentos que consumimos depende de este trabajo. El uso de pesticidas y la pérdida de hábitats están provocando un descenso preocupante de sus poblaciones.",
+        "category": "nature",
+        "score": 0.5561808
+      },
+      {
+        "text": "La selva amazónica es el bosque tropical más grande del planeta y alberga una enorme biodiversidad. En ella viven miles de especies de plantas, insectos, aves y mamíferos, muchas aún sin descubrir. Además, almacena grandes cantidades de carbono y ayuda a regular el clima global. La deforestación para la agricultura y la ganadería es su principal amenaza.",
+        "category": "nature",
+        "score": 0.5467659
+      }
+    ]
+  },
+  {
+    "question": "quiero hacer una competición que sea más exigente que el footing y de aproximadamente 50_000 metros, qué podría hacer?",
+    "question_type": "similar_topic",
+    "search_mode": "only_vector",
+    "answers": [
+      {
+        "text": "caminar al menos los últimos cien kilómetros.",
+        "category": "travel",
+        "score": 0.61332166
+      },
+      {
+        "text": "Correr una maratón exige meses de entrenamiento y una buena planificación de la alimentación. La distancia oficial es de 42,195 kilómetros, y muchos corredores sufren el famoso muro hacia el kilómetro 30. Para evitarlo, es clave aumentar el volumen de entrenamiento de forma progresiva. También es importante hidratarse y tomar carbohidratos durante la",
+        "category": "sports",
+        "score": 0.6030929
+      },
+      {
+        "text": "La natación trabaja casi todos los músculos del cuerpo y es de bajo impacto para las articulaciones. Por eso se recomienda a personas con lesiones o problemas de espalda. Existen cuatro estilos principales: crol, espalda, braza y mariposa. Nadar con regularidad también mejora la capacidad pulmonar y la resistencia cardiovascular.",
+        "category": "sports",
+        "score": 0.5854137
+      }
+    ]
+  },
+  {
+    "question": "quiero hacer una competición que sea más exigente que el footing y de aproximadamente 50_000 metros, qué podría hacer?",
+    "question_type": "similar_topic",
+    "search_mode": "filtered_vector",
+    "filter_by": "nature",
+    "answers": [
+      {
+        "text": "Los volcanes expulsan lava, ceniza y gases cuando entran en erupción. Se forman en zonas donde el magma del interior de la Tierra consigue salir a la superficie. Algunas islas, como las Canarias o Hawái, tienen origen volcánico. Aunque las erupciones pueden ser destructivas, la ceniza volcánica también hace que los suelos sean muy fértiles.",
+        "category": "nature",
+        "score": 0.5323169
+      },
+      {
+        "text": "La selva amazónica es el bosque tropical más grande del planeta y alberga una enorme biodiversidad. En ella viven miles de especies de plantas, insectos, aves y mamíferos, muchas aún sin descubrir. Además, almacena grandes cantidades de carbono y ayuda a regular el clima global. La deforestación para la agricultura y la ganadería es su principal amenaza.",
+        "category": "nature",
+        "score": 0.5226735
+      },
+      {
+        "text": "En otoño, muchos árboles pierden sus hojas para ahorrar energía durante el invierno. Antes de caer, las hojas cambian de color porque la clorofila verde se descompone. Así aparecen tonos amarillos, naranjas y rojos que tiñen los bosques. Las hojas caídas se descomponen y aportan nutrientes al suelo para la siguiente primavera.",
+        "category": "nature",
+        "score": 0.51352876
+      }
+    ]
+  },
+  {
+    "question": "qué documentos necesito para salir del país?",
+    "question_type": "random_topic",
+    "search_mode": "only_vector",
+    "answers": [
+      {
+        "text": "Antes de viajar al extranjero conviene revisar si el pasaporte sigue vigente. Algunos países exigen que tenga al menos seis meses de validez desde la fecha de entrada. También es importante comprobar si se necesita visado o alguna vacuna. Contratar un seguro de viaje puede evitar muchos problemas en caso de enfermedad o pérdida de equipaje.",
+        "category": "travel",
+        "score": 0.6074123
+      },
+      {
+        "text": "La inteligencia artificial aprende patrones a partir de grandes cantidades de datos. Los modelos de lenguaje, por ejemplo, se entrenan con millones de textos para predecir la siguiente palabra. Gracias a ello pueden resumir documentos, traducir idiomas o responder preguntas. Sin embargo, también pueden equivocarse y generar información que suena convincente",
+        "category": "technology",
+        "score": 0.56334674
+      },
+      {
+        "text": "Correr una maratón exige meses de entrenamiento y una buena planificación de la alimentación. La distancia oficial es de 42,195 kilómetros, y muchos corredores sufren el famoso muro hacia el kilómetro 30. Para evitarlo, es clave aumentar el volumen de entrenamiento de forma progresiva. También es importante hidratarse y tomar carbohidratos durante la",
+        "category": "sports",
+        "score": 0.5543673
+      }
+    ]
+  },
+  {
+    "question": "qué documentos necesito para salir del país?",
+    "question_type": "random_topic",
+    "search_mode": "filtered_vector",
+    "filter_by": "nature",
+    "answers": [
+      {
+        "text": "La selva amazónica es el bosque tropical más grande del planeta y alberga una enorme biodiversidad. En ella viven miles de especies de plantas, insectos, aves y mamíferos, muchas aún sin descubrir. Además, almacena grandes cantidades de carbono y ayuda a regular el clima global. La deforestación para la agricultura y la ganadería es su principal amenaza.",
+        "category": "nature",
+        "score": 0.5320225
+      },
+      {
+        "text": "En otoño, muchos árboles pierden sus hojas para ahorrar energía durante el invierno. Antes de caer, las hojas cambian de color porque la clorofila verde se descompone. Así aparecen tonos amarillos, naranjas y rojos que tiñen los bosques. Las hojas caídas se descomponen y aportan nutrientes al suelo para la siguiente primavera.",
+        "category": "nature",
+        "score": 0.51917845
+      },
+      {
+        "text": "Los volcanes expulsan lava, ceniza y gases cuando entran en erupción. Se forman en zonas donde el magma del interior de la Tierra consigue salir a la superficie. Algunas islas, como las Canarias o Hawái, tienen origen volcánico. Aunque las erupciones pueden ser destructivas, la ceniza volcánica también hace que los suelos sean muy fértiles.",
+        "category": "nature",
+        "score": 0.51867425
+      }
+    ]
+  },
+  {
+    "question": "quién es perico?",
+    "question_type": "random_topic",
+    "search_mode": "only_vector",
+    "answers": [
+      {
+        "text": "A cambio, dependen de la disponibilidad y la seguridad del proveedor.",
+        "category": "technology",
+        "score": 0.5444029
+      },
+      {
+        "text": "Un teléfono móvil moderno tiene más potencia de cálculo que los ordenadores que llevaron al ser humano a la Luna. En un solo dispositivo de bolsillo llevamos cámara, GPS, navegador web y cientos de aplicaciones. Esta miniaturización ha sido posible gracias al avance constante de los chips. Hoy el smartphone es la principal forma de acceso a internet para",
+        "category": "technology",
+        "score": 0.5435213
+      },
+      {
+        "text": "facturado o la elección de asiento.",
+        "category": "travel",
+        "score": 0.5398857
+      }
+    ]
+  },
+  {
+    "question": "quién es perico?",
+    "question_type": "random_topic",
+    "search_mode": "filtered_vector",
+    "filter_by": "nature",
+    "answers": [
+      {
+        "text": "Los volcanes expulsan lava, ceniza y gases cuando entran en erupción. Se forman en zonas donde el magma del interior de la Tierra consigue salir a la superficie. Algunas islas, como las Canarias o Hawái, tienen origen volcánico. Aunque las erupciones pueden ser destructivas, la ceniza volcánica también hace que los suelos sean muy fértiles.",
+        "category": "nature",
+        "score": 0.5218237
+      },
+      {
+        "text": "Los océanos cubren más del setenta por ciento de la superficie de la Tierra. Absorben gran parte del calor y del dióxido de carbono de la atmósfera, por lo que son clave para el clima. Sus profundidades siguen siendo en gran medida desconocidas para la ciencia. La contaminación por plásticos y la sobrepesca ponen en riesgo a muchas especies marinas.",
+        "category": "nature",
+        "score": 0.51312166
+      },
+      {
+        "text": "Las abejas son esenciales para polinizar las plantas y los cultivos. Al ir de flor en flor transportan el polen que permite que se formen frutos y semillas. Una gran parte de los alimentos que consumimos depende de este trabajo. El uso de pesticidas y la pérdida de hábitats están provocando un descenso preocupante de sus poblaciones.",
+        "category": "nature",
+        "score": 0.50912315
+      }
+    ]
+  },
+  {
+    "question": "si tuviera un perro que se llamara Perro, podría decir que tengo un Perro perro o un perro Perro?",
+    "question_type": "random_topic",
+    "search_mode": "only_vector",
+    "answers": [
+      {
+        "text": "Las contraseñas largas y únicas protegen mejor nuestras cuentas frente a ataques. Reutilizar la misma clave en varios servicios es peligroso, porque una filtración puede comprometerlos todos. Los gestores de contraseñas ayudan a generar y recordar claves seguras. Activar la verificación en dos pasos añade una capa extra de protección muy recomendable.",
+        "category": "technology",
+        "score": 0.55516934
+      },
+      {
+        "text": "La natación trabaja casi todos los músculos del cuerpo y es de bajo impacto para las articulaciones. Por eso se recomienda a personas con lesiones o problemas de espalda. Existen cuatro estilos principales: crol, espalda, braza y mariposa. Nadar con regularidad también mejora la capacidad pulmonar y la resistencia cardiovascular.",
+        "category": "sports",
+        "score": 0.5384615
+      },
+      {
+        "text": "La nube permite almacenar archivos en servidores remotos y acceder a ellos desde cualquier lugar con conexión a internet. Servicios de almacenamiento online sincronizan documentos y fotos entre varios dispositivos. Las empresas también usan la nube para alojar sus aplicaciones sin necesidad de mantener servidores propios. A cambio, dependen de la",
+        "category": "technology",
+        "score": 0.5384176
+      }
+    ]
+  },
+  {
+    "question": "si tuviera un perro que se llamara Perro, podría decir que tengo un Perro perro o un perro Perro?",
+    "question_type": "random_topic",
+    "search_mode": "filtered_vector",
+    "filter_by": "nature",
+    "answers": [
+      {
+        "text": "Las abejas son esenciales para polinizar las plantas y los cultivos. Al ir de flor en flor transportan el polen que permite que se formen frutos y semillas. Una gran parte de los alimentos que consumimos depende de este trabajo. El uso de pesticidas y la pérdida de hábitats están provocando un descenso preocupante de sus poblaciones.",
+        "category": "nature",
+        "score": 0.5275484
+      },
+      {
+        "text": "En otoño, muchos árboles pierden sus hojas para ahorrar energía durante el invierno. Antes de caer, las hojas cambian de color porque la clorofila verde se descompone. Así aparecen tonos amarillos, naranjas y rojos que tiñen los bosques. Las hojas caídas se descomponen y aportan nutrientes al suelo para la siguiente primavera.",
+        "category": "nature",
+        "score": 0.5256158
+      },
+      {
+        "text": "Los volcanes expulsan lava, ceniza y gases cuando entran en erupción. Se forman en zonas donde el magma del interior de la Tierra consigue salir a la superficie. Algunas islas, como las Canarias o Hawái, tienen origen volcánico. Aunque las erupciones pueden ser destructivas, la ceniza volcánica también hace que los suelos sean muy fértiles.",
+        "category": "nature",
+        "score": 0.5231749
+      }
+    ]
+  }
+]
