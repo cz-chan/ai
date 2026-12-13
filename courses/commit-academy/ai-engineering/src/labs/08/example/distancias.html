@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Métricas de distancia entre vectores</title>
+<style>
+	:root {
+		--bg: #0f1115;
+		--panel: #181b22;
+		--text: #e6e8ee;
+		--muted: #9aa1b2;
+		--line: #2a2f3a;
+		--q: #f5c542;
+		--b: #4fa3ff;
+		--c: #ff6b8b;
+		--d: #7ee0a1;
+		--ok: #4cc38a;
+		--bad: #ff6b6b;
+	}
+	* { box-sizing: border-box; }
+	body {
+		margin: 0;
+		font-family: system-ui, -apple-system, sans-serif;
+		background: var(--bg);
+		color: var(--text);
+		line-height: 1.45;
+	}
+	main {
+		max-width: 1150px;
+		margin: 0 auto;
+		padding: 24px;
+	}
+	h1 { font-size: 1.4rem; margin: 0 0 4px; }
+	.sub { color: var(--muted); margin: 0 0 20px; }
+	.grid {
+		display: grid;
+		grid-template-columns: minmax(320px, 520px) 1fr;
+		gap: 20px;
+		align-items: start;
+	}
+	@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+	.card {
+		background: var(--panel);
+		border: 1px solid var(--line);
+		border-radius: 10px;
+		padding: 16px;
+	}
+	svg { width: 100%; height: auto; display: block; touch-action: none; }
+	.handle { cursor: grab; }
+	.handle:active { cursor: grabbing; }
+	h2 { font-size: 1rem; margin: 0 0 10px; }
+	.vectors { display: grid; gap: 8px; margin-bottom: 12px; }
+	.vec {
+		display: grid;
+		grid-template-columns: 90px 1fr 1fr 90px;
+		gap: 8px;
+		align-items: center;
+	}
+	.vec label { font-weight: 600; }
+	.vec input {
+		width: 100%;
+		background: var(--bg);
+		color: var(--text);
+		border: 1px solid var(--line);
+		border-radius: 6px;
+		padding: 5px 7px;
+		font: inherit;
+	}
+	.len { color: var(--muted); font-size: 0.85rem; text-align: right; }
+	.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+	button {
+		background: var(--bg);
+		color: var(--text);
+		border: 1px solid var(--line);
+		border-radius: 6px;
+		padding: 6px 10px;
+		font: inherit;
+		cursor: pointer;
+	}
+	button:hover { border-color: var(--muted); }
+	table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+	th, td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+	th { color: var(--muted); font-weight: 500; font-size: 0.85rem; }
+	.win { font-weight: 700; }
+	.banner {
+		margin-top: 12px;
+		padding: 10px 12px;
+		border-radius: 8px;
+		font-weight: 600;
+	}
+	.banner.ok { background: rgba(76,195,138,.12); color: var(--ok); }
+	.banner.bad { background: rgba(255,107,107,.12); color: var(--bad); }
+	.note { color: var(--muted); font-size: 0.9rem; margin: 8px 0 0; }
+	code { background: var(--bg); padding: 1px 5px; border-radius: 4px; }
+	.stack { display: grid; gap: 16px; }
+	input[type="range"] { flex: 1; }
+	.q { color: var(--q); } .b { color: var(--b); } .c { color: var(--c); } .d { color: var(--d); }
+</style>
+</head>
+<body>
+<main>
+	<h1>Métricas de distancia entre vectores</h1>
+	<p class="sub">
+		Arrastra las puntas de las flechas o cambia los números. <span class="q">Q</span> es la query;
+		<span class="b">B</span> y <span class="c">C</span> son dos chunks candidatos.
+	</p>
+
+	<div class="grid">
+		<div class="card">
+			<svg id="plot" viewBox="0 0 520 520" aria-label="Plano con los vectores"></svg>
+			<p class="note">Cuadrícula de 1 unidad. El círculo punteado es el de radio 1 (vectores normalizados).</p>
+		</div>
+
+		<div class="stack">
+			<div class="card">
+				<h2>Vectores</h2>
+				<div class="vectors" id="inputs"></div>
+				<div class="row">
+					<label><input type="checkbox" id="normalize"> Normalizar (todas las flechas miden 1)</label>
+				</div>
+				<div class="row">
+					<label><input type="checkbox" id="showAvg"> Mostrar <span class="d">D</span> = promedio de B y C</label>
+				</div>
+				<div class="row">
+					<button data-preset="caso1">Caso 1: sin normalizar</button>
+					<button data-preset="caso2">Caso 2: normalizado</button>
+					<button data-preset="opuestos">Promedio de opuestos</button>
+				</div>
+			</div>
+
+			<div class="card">
+				<h2>¿Qué candidato está más cerca de Q?</h2>
+				<table>
+					<thead>
+						<tr><th>Métrica</th><th>Q–<span class="b">B</span></th><th>Q–<span class="c">C</span></th><th>Gana</th></tr>
+					</thead>
+					<tbody id="metrics"></tbody>
+				</table>
+				<div id="banner" class="banner"></div>
+				<p class="note" id="formula"></p>
+			</div>
+
+			<div class="card">
+				<h2>Umbral: el mismo número no significa lo mismo</h2>
+				<div class="row">
+					<span>umbral =</span>
+					<input type="range" id="threshold" min="0" max="2" step="0.01" value="0.75">
+					<strong id="thresholdValue"></strong>
+				</div>
+				<table>
+					<thead><tr><th>Regla</th><th>Candidatos que pasan</th></tr></thead>
+					<tbody id="thresholdTable"></tbody>
+				</table>
+				<p class="note">Aunque las métricas ordenen igual, "0.75" en coseno y "0.75" en euclídea son filtros distintos.</p>
+			</div>
+
+			<div class="card" id="avgCard" hidden>
+				<h2>Promediar vectores</h2>
+				<p id="avgText" style="margin:0"></p>
+				<p class="note">Si promedias vectores normalizados, el resultado mide menos de 1 (salvo que apunten igual). Cuanto más distintos sean, más corto es, y hay que volver a normalizarlo.</p>
+			</div>
+		</div>
+	</div>
+</main>
+
+<script>
+	// --- estado ---------------------------------------------------------------
+	const COLORS = { Q: "#f5c542", B: "#4fa3ff", C: "#ff6b8b", D: "#7ee0a1" };
+	const raw = { Q: [1, 0], B: [3, 0], C: [0.7, 0.7] };
+	const PRESETS = {
+		caso1: { vecs: { Q: [1, 0], B: [3, 0], C: [0.7, 0.7] }, normalize: false, avg: false },
+		caso2: { vecs: { Q: [1, 0], B: [3, 0], C: [0.7, 0.7] }, normalize: true, avg: false },
+		opuestos: { vecs: { Q: [1, 0], B: [0, 1], C: [0, -1] }, normalize: true, avg: true },
+	};
+
+	const SIZE = 520;
+	const UNIT = 60; // píxeles por unidad
+	const O = SIZE / 2;
+
+	const $ = (id) => document.getElementById(id);
+	const normalizeBox = $("normalize");
+	const avgBox = $("showAvg");
+
+	// --- matemáticas ----------------------------------------------------------
+	const len = (v) => Math.hypot(v[0], v[1]);
+	const dot = (a, b) => a[0] * b[0] + a[1] * b[1];
+	const cosine = (a, b) => {
+		const l = len(a) * len(b);
+		return l === 0 ? 0 : dot(a, b) / l;
+	};
+	const euclid = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+	const unit = (v) => {
+		const l = len(v);
+		return l === 0 ? [0, 0] : [v[0] / l, v[1] / l];
+	};
+	const shown = (name) => (normalizeBox.checked ? unit(raw[name]) : raw[name]);
+	const fmt = (n) => (Math.abs(n) < 0.005 ? "0.00" : n.toFixed(2));
+
+	// --- entradas numéricas ---------------------------------------------------
+	const inputs = {};
+	for (const name of ["Q", "B", "C"]) {
+		const row = document.createElement("div");
+		row.className = "vec";
+		row.innerHTML = `
+			<label style="color:${COLORS[name]}">${name}</label>
+			<input type="number" step="0.1" aria-label="${name} x">
+			<input type="number" step="0.1" aria-label="${name} y">
+			<span class="len"></span>`;
+		const [, x, y, l] = row.children;
+		const onInput = () => {
+			const nx = parseFloat(x.value);
+			const ny = parseFloat(y.value);
+			if (Number.isFinite(nx) && Number.isFinite(ny)) {
+				raw[name] = [nx, ny];
+				render(false);
+			}
+		};
+		x.addEventListener("input", onInput);
+		y.addEventListener("input", onInput);
+		inputs[name] = { x, y, l };
+		$("inputs").appendChild(row);
+	}
+
+	// --- dibujo ---------------------------------------------------------------
+	const svg = $("plot");
+	const NS = "http://www.w3.org/2000/svg";
+	const toPx = (v) => [O + v[0] * UNIT, O - v[1] * UNIT];
+	const toWorld = (px, py) => [(px - O) / UNIT, (O - py) / UNIT];
+	const el = (tag, attrs, parent = svg) => {
+		const e = document.createElementNS(NS, tag);
+		for (const k in attrs) e.setAttribute(k, attrs[k]);
+		parent.appendChild(e);
+		return e;
+	};
+
+	function drawGrid() {
+		for (let i = -4; i <= 4; i++) {
+			const p = O + i * UNIT;
+			const axis = i === 0;
+			el("line", { x1: p, y1: 0, x2: p, y2: SIZE, stroke: axis ? "#4a5163" : "#20242d", "stroke-width": axis ? 1.5 : 1 });
+			el("line", { x1: 0, y1: p, x2: SIZE, y2: p, stroke: axis ? "#4a5163" : "#20242d", "stroke-width": axis ? 1.5 : 1 });
+			if (i !== 0) {
+				el("text", { x: p, y: O + 16, fill: "#5d6475", "font-size": 11, "text-anchor": "middle" }).textContent = i;
+				el("text", { x: O - 8, y: p + 4, fill: "#5d6475", "font-size": 11, "text-anchor": "end" }).textContent = -i;
+			}
+		}
+		el("circle", { cx: O, cy: O, r: UNIT, fill: "none", stroke: "#8a90a0", "stroke-dasharray": "4 4" });
+		const defs = el("defs", {});
+		for (const name in COLORS) {
+			const m = el("marker", { id: "arrow" + name, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
+			el("path", { d: "M0,0 L10,5 L0,10 z", fill: COLORS[name] }, m);
+		}
+	}
+
+	const layer = el("g", {});
+
+	function drawArrow(name, v, { dashed = false, draggable = true } = {}) {
+		const [x, y] = toPx(v);
+		const g = el("g", {}, layer);
+		if (len(v) > 0.001) {
+			el("line", {
+				x1: O, y1: O, x2: x, y2: y,
+				stroke: COLORS[name], "stroke-width": 3,
+				"stroke-dasharray": dashed ? "6 5" : "none",
+				"marker-end": `url(#arrow${name})`,
+			}, g);
+		}
+		el("text", { x: x + 10, y: y - 10, fill: COLORS[name], "font-size": 15, "font-weight": 700 }, g).textContent = name;
+		if (draggable) {
+			const h = el("circle", { cx: x, cy: y, r: 11, fill: COLORS[name], "fill-opacity": 0.25, stroke: COLORS[name], class: "handle" }, g);
+			h.addEventListener("pointerdown", (e) => startDrag(e, name));
+		}
+	}
+
+	// línea punteada entre las puntas: es lo que mide la distancia euclídea
+	function drawGap(a, b, color) {
+		const [x1, y1] = toPx(a);
+		const [x2, y2] = toPx(b);
+		el("line", { x1, y1, x2, y2, stroke: color, "stroke-width": 1.5, "stroke-dasharray": "2 4", opacity: 0.8 }, layer);
+	}
+
+	// --- arrastre -------------------------------------------------------------
+	let dragging = null;
+	function startDrag(e, name) {
+		dragging = name;
+		svg.setPointerCapture(e.pointerId);
+	}
+	svg.addEventListener("pointermove", (e) => {
+		if (!dragging) return;
+		const pt = svg.createSVGPoint();
+		pt.x = e.clientX;
+		pt.y = e.clientY;
+		const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+		const [wx, wy] = toWorld(p.x, p.y);
+		const clamp = (n) => Math.max(-4, Math.min(4, Math.round(n * 10) / 10));
+		raw[dragging] = [clamp(wx), clamp(wy)];
+		render(true);
+	});
+	const stopDrag = () => (dragging = null);
+	svg.addEventListener("pointerup", stopDrag);
+	svg.addEventListener("pointercancel", stopDrag);
+
+	// --- render ---------------------------------------------------------------
+	function winner(vb, vc, lowerIsBetter) {
+		if (Math.abs(vb - vc) < 1e-9) return "empate";
+		const bWins = lowerIsBetter ? vb < vc : vb > vc;
+		return bWins ? "B" : "C";
+	}
+
+	function render(fromDrag) {
+		const Q = shown("Q"), B = shown("B"), C = shown("C");
+
+		// entradas
+		for (const name of ["Q", "B", "C"]) {
+			const { x, y, l } = inputs[name];
+			if (fromDrag || document.activeElement !== x) x.value = raw[name][0];
+			if (fromDrag || document.activeElement !== y) y.value = raw[name][1];
+			l.textContent = `longitud ${fmt(len(shown(name)))}`;
+		}
+
+		// dibujo
+		layer.replaceChildren();
+		drawGap(Q, B, COLORS.B);
+		drawGap(Q, C, COLORS.C);
+		const D = [(B[0] + C[0]) / 2, (B[1] + C[1]) / 2];
+		if (avgBox.checked) drawArrow("D", D, { dashed: true, draggable: false });
+		drawArrow("B", B);
+		drawArrow("C", C);
+		drawArrow("Q", Q);
+
+		// tabla de métricas
+		const rows = [
+			{ name: "Euclídea", note: "menor = más parecido", b: euclid(Q, B), c: euclid(Q, C), lower: true },
+			{ name: "Coseno", note: "mayor = más parecido", b: cosine(Q, B), c: cosine(Q, C), lower: false },
+			{ name: "Producto escalar", note: "mayor = más parecido", b: dot(Q, B), c: dot(Q, C), lower: false },
+		];
+		const winners = rows.map((r) => winner(r.b, r.c, r.lower));
+		$("metrics").innerHTML = rows.map((r, i) => {
+			const w = winners[i];
+			const cls = w === "B" ? "b" : w === "C" ? "c" : "";
+			return `<tr>
+				<td>${r.name}<br><small style="color:var(--muted)">${r.note}</small></td>
+				<td class="${w === "B" ? "win b" : ""}">${fmt(r.b)}</td>
+				<td class="${w === "C" ? "win c" : ""}">${fmt(r.c)}</td>
+				<td class="win ${cls}">${w}</td>
+			</tr>`;
+		}).join("");
+
+		const agree = winners.every((w) => w === winners[0]);
+		const banner = $("banner");
+		banner.className = "banner " + (agree ? "ok" : "bad");
+		banner.textContent = agree
+			? "✅ Las 3 métricas eligen el mismo candidato."
+			: "⚠️ Las métricas NO se ponen de acuerdo: el resultado depende de cuál uses.";
+
+		// comprobación de la fórmula
+		const allUnit = ["Q", "B", "C"].every((n) => Math.abs(len(shown(n)) - 1) < 1e-6);
+		const e2 = euclid(Q, C) ** 2;
+		const f = 2 - 2 * cosine(Q, C);
+		$("formula").innerHTML = allUnit
+			? `Con vectores normalizados se cumple <code>euclídea² = 2 − 2·coseno</code>. Para Q–C: ${fmt(e2)} = ${fmt(f)} ✓`
+			: `Sin normalizar, <code>euclídea² = 2 − 2·coseno</code> no se cumple. Para Q–C: ${fmt(e2)} vs ${fmt(f)}. Activa "Normalizar" para verlo.`;
+
+		// umbral
+		const t = parseFloat($("threshold").value);
+		$("thresholdValue").textContent = t.toFixed(2);
+		const pass = (test) => {
+			const list = [];
+			if (test(B)) list.push('<span class="b">B</span>');
+			if (test(C)) list.push('<span class="c">C</span>');
+			return list.length ? list.join(", ") : "ninguno";
+		};
+		$("thresholdTable").innerHTML = `
+			<tr><td>coseno ≥ ${t.toFixed(2)}</td><td>${pass((v) => cosine(Q, v) >= t)}</td></tr>
+			<tr><td>euclídea ≤ ${t.toFixed(2)}</td><td>${pass((v) => euclid(Q, v) <= t)}</td></tr>`;
+
+		// promedio
+		$("avgCard").hidden = !avgBox.checked;
+		if (avgBox.checked) {
+			$("avgText").innerHTML = `<span class="d">D</span> = (B + C) / 2 = [${fmt(D[0])}, ${fmt(D[1])}], longitud <strong>${fmt(len(D))}</strong>.`;
+		}
+	}
+
+	// --- eventos --------------------------------------------------------------
+	normalizeBox.addEventListener("change", () => render(false));
+	avgBox.addEventListener("change", () => render(false));
+	$("threshold").addEventListener("input", () => render(false));
+	document.querySelectorAll("[data-preset]").forEach((btn) => {
+		btn.addEventListener("click", () => {
+			const p = PRESETS[btn.dataset.preset];
+			for (const n in p.vecs) raw[n] = [...p.vecs[n]];
+			normalizeBox.checked = p.normalize;
+			avgBox.checked = p.avg;
+			render(true);
+		});
+	});
+
+	drawGrid();
+	svg.appendChild(layer);
+	render(true);
+</script>
+</body>
+</html>
