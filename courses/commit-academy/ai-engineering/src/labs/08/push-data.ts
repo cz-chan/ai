@@ -33,6 +33,28 @@ const embeddingModel = new OpenAIEmbeddings({
 		apiKey: envs.PRACTICE_API_KEY,
 		baseURL: envs.PRACTICE_API_URL_OPENAI,
 	},
+	/*
+		!por qué ha hecho falta el encodingFormat: 'float'?
+
+			si no lo pongo, la librería de openai pide los vectores en "base64" por defecto y es una
+			buena forma y funciona, ya que es	solo una forma más compacta de ENVIAR los mismos decimales.
+
+			el problema es que el gateway (LiteLLM) traduce ese "base64" a "binary" al hablar con
+			Bedrock, y "binary" es OTRO vector: solo guarda ceros y unos, por lo que se pierde
+			casi toda la información (he dejado dicho documento como pueba: sample-vectors.fail.json)
+				- con float:  -0.065, 0.088, -0.053, 0.023...   (correcto)
+				- sin float:   0, 1, 0, 1...                    (incorrecto)
+
+			! no da ningún error: siguen siendo 1024 números y qdrant los acepta, así que los
+			! resultados parecen buenos. solo lo vi al mirar los vectores por dentro
+
+			tiene que estar igual aquí y en sample-query.ts: si los titulares y las preguntas
+			tienen formatos distintos, no se pueden comparar bien
+
+			al añadir float permite que los vectores tengan la forma que deberían tener por defecto
+			con sus número positivos y negativos y sus respectivos decimales
+	*/
+	encodingFormat: "float",
 });
 
 //* 2º creas la vectore store de qdrant
@@ -97,7 +119,7 @@ const data = normalizedData.map((value) => {
 // y que el propio docs cree el array sino sería: [ [ {...} ] ]
 docs.push(...data);
 
-// 5º hacemos el push la única vez que lo vamos a hacer para que podamos usarlo de
+//* 6º hacemos el push la única vez que lo vamos a hacer para que podamos usarlo de
 // forma continua en esta práctica sin tener que hacer reingesta constantemente
 
 /*
