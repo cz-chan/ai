@@ -12,6 +12,24 @@ const qdrantClient = new QdrantClient({
 	url: LOCAL_QDRANT_URL,
 });
 
+async function sleep(ms: number) {
+	return new Promise<void>((resolve) => setTimeout(resolve, ms));
+}
+
+// pregunta a qdrant cada segundo si ya ha terminado de construir el grafo
+async function waitForIndex(maxSeconds = 120) {
+	for (let i = 0; i < maxSeconds; i++) {
+		await sleep(1000);
+		const { status, indexed_vectors_count } = await qdrantClient.getCollection(
+			LOCAL_QDRANT_COLLECTION_NAME_LAB08,
+		);
+		if (status === "green" && (indexed_vectors_count ?? 0) > 0) {
+			return;
+		}
+	}
+	throw new Error("el grafo HNSW no se ha construido a tiempo");
+}
+
 export async function createConfigIndex(m: number, ef_construct: number) {
 	// actualizo qdrant para que ahora sea usable a través de hnsw y vuelvo a hacer la llamada con query
 	await qdrantClient.updateCollection(LOCAL_QDRANT_COLLECTION_NAME_LAB08, {
@@ -95,6 +113,8 @@ export async function createConfigIndex(m: number, ef_construct: number) {
 			indexing_threshold: INDEXING_THRESHOLS,
 		},
 	});
+
+	await waitForIndex(); // ← esta línea
 }
 
 /*
