@@ -28,14 +28,25 @@ export type VectorSchema = z.infer<typeof vectorSchema>;
 // y pueda parsearlas
 export const searchHitSchema = z
 	.object({
-		score: z.number().meta({ description: "Cosine similarity to the query (-1 to 1)" }),
+		score: z
+			.number()
+			.meta({ description: "Cosine similarity to the query (-1 to 1)" }),
+		vector: z.array(z.number()).meta({
+			description: "Headline embedding, used to compare results with each other",
+		}),
 		payload: z
 			.object({
-				content: z.string().meta({ description: "Headline text that was embedded" }),
+				content: z
+					.string()
+					.meta({ description: "Headline text that was embedded" }),
 				metadata: z.object({
-					id: z.number().meta({ description: "Original dataset row id, used for Recall@5" }),
+					id: z.number().meta({
+						description: "Original dataset row id, used for Recall@5",
+					}),
 					category: z.string().meta({ description: "News category" }),
-					created_at: z.iso.datetime().meta({ description: "Ingestion date (ISO 8601)" }),
+					created_at: z.iso
+						.datetime()
+						.meta({ description: "Ingestion date (ISO 8601)" }),
 				}),
 			})
 			.meta({ description: "Data stored with the vector in Qdrant" }),
@@ -43,8 +54,9 @@ export const searchHitSchema = z
 	/*
 		este transform me permite transformar un input a un output usando los campos que entran
 	*/
-	.transform(({ score, payload }) => ({
+	.transform(({ score, vector, payload }) => ({
 		score,
+		vector,
 		content: payload.content,
 		metadata: payload.metadata,
 	}));
