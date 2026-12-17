@@ -13,7 +13,7 @@ export function saveTable(
 	const toLine = (cells: (string | number)[]) => `| ${cells.join(" | ")} |`;
 
 	const content = [
-		`# ${title}`,
+		`## ${title}`,
 		"",
 		toLine(columns),
 		toLine(columns.map(() => "---")),
