@@ -19,8 +19,8 @@ export function saveTable(
 		toLine(columns.map(() => "---")),
 		...rows.map((row) => toLine(columns.map((column) => row[column]))),
 		"",
+		`created_at: ${new Date().toISOString()}`,
 	].join("\n");
 
-	writeFileSync(new URL(`./${fileName}`, import.meta.url), content);
-	console.log(`tabla guardada en ${fileName}`);
+	writeFileSync(new URL(`./tables/${fileName}`, import.meta.url), content);
 }
