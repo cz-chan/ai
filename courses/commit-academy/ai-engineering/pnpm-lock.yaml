@@ -35,6 +35,9 @@ importers:
       groq-sdk:
         specifier: 1.6.0
         version: 1.6.0
+      js-tiktoken:
+        specifier: 1.0.21
+        version: 1.0.21
       langchain:
         specifier: 1.6.11
         version: 1.6.11(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7)))(@opentelemetry/api@1.10.0)(openai@7.71.0(undici@7.29.1)(zod@4.6.7))
