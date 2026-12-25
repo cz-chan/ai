@@ -18,7 +18,8 @@
 		"lab:06": "node --env-file=.env src/labs/06/testing.ts",
 		"lab:07": "node --env-file=.env src/labs/07/searching.ts",
 		"lab:08": "node --env-file=.env src/labs/08/vector-search.ts",
-		"lab:08:ingest": "node --env-file=.env src/labs/08/push-data.ts"
+		"lab:08:ingest": "node --env-file=.env src/labs/08/push-data.ts",
+		"lab:09": "node --env-file=.env src/labs/09/main.ts"
 	},
 	"devDependencies": {
 		"@types/node": "26.6.12",
