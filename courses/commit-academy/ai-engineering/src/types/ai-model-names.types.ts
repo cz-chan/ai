@@ -23,3 +23,5 @@ export const llmModelNames = z.enum([
 export type LLM_MODEL_NAMES = z.infer<typeof llmModelNames>;
 
 export const ACADEMY_EMBED_MODEL: LLM_MODEL_NAMES = "embed";
+export const ACADEMY_FAST_MODEL: LLM_MODEL_NAMES = "fast";
+export const ACADEMY_SMART_MODEL: LLM_MODEL_NAMES = "smart";
