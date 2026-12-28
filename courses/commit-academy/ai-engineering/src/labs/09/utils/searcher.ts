@@ -53,8 +53,8 @@
 
 */
 
-// import vectorDB from "../indice.json" with { type: "json" };
-// import corpusDB from "../corpus.json" with { type: "json" };
+import vectorDB from "../indice.json" with { type: "json" };
+import corpusDB from "../corpus.json" with { type: "json" };
 
 import { embed_model } from "../agents.ts";
 import type { CorpusSchema, RetrieveSchema, SearchFunction } from "../types.ts";
@@ -118,6 +118,39 @@ const cosineFormula = (num_a: number[], num_b: number[]): number => {
  * puedo hacer el sort del objeto que me devuelva esta función para que
  * me devuelva los K valores
  *
+ * la idea de crear una factory function para el search es para poder reutilizar
+ * una misma instancia las dbs y sólo las tenga que importar aquí. Y así solo
+ * exportar el search que pedirá la query y el k.
+ *
+ * de la otra manera, voy a tener que usar la query y k en más de un punto
+ * dentro de los naive y agentic rags, de esta manera, no necesito más que
+ * un único punto donde hacer la query y k
+ *
+ * esta es la otra forma:
+ * 
+    export const search: SearchFunction = async (
+      query,
+      k,
+      vector_db,
+      corpus_db,
+    ) => {
+      const [vector] = await embed_model.embedDocuments([query]);
+      const retrieve: RetrieveSchema[] = [];
+      for (let i = 0; i < vector_db.length; i++) {
+        const similarity = cosineFormula(vector, vector_db[i]);
+        retrieve.push({ ...corpus_db[i], similarity });
+      }
+      return retrieve.slice(0, k);
+    };
+
+    console.log(
+      await search(
+        "qué es squint.me y cuáles son sus suscripciones?",
+        3,
+        vectorDB,
+        corpusDB,
+      ),
+    );
  * dato: esto es uno de los motivos por los cuales es tan 'caro' el hacer
  * el embedding y usar bases de datos vectoriales. cada vez que cambia el
  * corpus o tu db y añades nueva información, necesitas hacer una reingesta
@@ -126,35 +159,27 @@ const cosineFormula = (num_a: number[], num_b: number[]): number => {
  * conectadas entre sí.
  *
  */
-export const search: SearchFunction = async (
-	query,
-	k,
-	vector_db,
-	corpus_db,
-) => {
-	// quiero que devuelva el vector number[] y no el array de arrays, number[][]
-	// por eso cojo el elemento quee está dentro del array (es como una desestructuración)
-	const [vector] = await embed_model.embedDocuments([query]);
 
-	// variable del tipo RetrieveSchema donde voy a guardar los valores
-	// de los retrieve con el similarity
-	const retrieve: RetrieveSchema[] = [];
+// factory function
+const createSearch = (vector_db: number[][], corpus_db: CorpusSchema[]) => {
+	return async (query: string, k: number) => {
+		// quiero que devuelva el vector number[] y no el array de arrays, number[][]
+		// por eso cojo el elemento quee está dentro del array (es como una desestructuración)
+		const [vector] = await embed_model.embedDocuments([query]);
 
-	// hago el blucle sobre cualqueira de las dbs pq ambas tienen las mismas
-	// longitudes, pq son datos que nacen uno a partir del otro
-	for (let i = 0; i < vector_db.length; i++) {
-		const similarity = cosineFormula(vector, vector_db[i]);
-		retrieve.push({ ...corpus_db[i], similarity });
-	}
+		// variable del tipo RetrieveSchema donde voy a guardar los valores
+		// de los retrieve con el similarity
+		const retrieve: RetrieveSchema[] = [];
 
-	return retrieve.slice(0, k);
+		// hago el blucle sobre cualqueira de las dbs pq ambas tienen las mismas
+		// longitudes, pq son datos que nacen uno a partir del otro
+		for (let i = 0; i < vector_db.length; i++) {
+			const similarity = cosineFormula(vector, vector_db[i]);
+			retrieve.push({ ...corpus_db[i], similarity });
+		}
+
+		return retrieve.slice(0, k);
+	};
 };
 
-// console.log(
-// 	await search(
-// 		"qué es squint.me y cuáles son sus suscripciones?",
-// 		3,
-// 		vectorDB,
-// 		corpusDB,
-// 	),
-// );
+export const search = createSearch(vectorDB, corpusDB);
