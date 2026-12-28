@@ -1,0 +1,72 @@
+[
+	{
+		"id": "planes",
+		"title": "Planes y precios",
+		"text": "squint.me ofrece tres planes: Vistazo (gratis, 10 análisis/mes), Lupa (19 €/mes, 100 análisis) y Estudio (49 €/mes, análisis ilimitados). El plan Estudio incluye el simulador de agentes Iris, exportación avanzada de informes y hasta 5 cuentas de equipo.",
+		"source": "pricing/planes.md",
+		"date": "2026-04-01"
+	},
+	{
+		"id": "simuladores-agentes",
+		"title": "Simuladores de agentes IA",
+		"text": "squint.me integra simuladores de agentes que replican cómo los sistemas de IA leen una URL. El simulador Iris es operado por el proveedor Nervalia mediante su motor de rastreo Vexon 2.1, que emite cabeceras de agente personalizadas y extrae bloques de contenido estructurado.",
+		"source": "features/simuladores-agentes.md",
+		"date": "2026-04-01"
+	},
+	{
+		"id": "proveedores",
+		"title": "Proveedores de infraestructura",
+		"text": "squint.me trabaja con los proveedores Nervalia, Rendflow y Caplux. Nervalia conserva las capturas que genera durante 45 días, Rendflow durante 30 días y Caplux durante 90 días. Transcurrido el plazo, las capturas se eliminan de forma automática e irreversible.",
+		"source": "legal/proveedores.md",
+		"date": "2026-04-01"
+	},
+	{
+		"id": "politica-reembolso",
+		"title": "Política de reembolso",
+		"text": "El solicitante podrá reclamar el reembolso del importe abonado dentro de los 14 días naturales siguientes a la fecha de cargo, siempre que el consumo de análisis no supere el 10 % de la cuota contratada. Quedan excluidos del reembolso los cargos correspondientes a servicios complementarios activados expresamente. La solicitud deberá formularse por escrito a través del canal oficial de soporte; squint.me procederá a la devolución del importe abonado en un plazo máximo de 7 días hábiles desde la aceptación de la solicitud.",
+		"source": "legal/politica-reembolso.md",
+		"date": "2026-04-01"
+	},
+	{
+		"id": "puntuacion-visibilidad",
+		"title": "Cálculo de la puntuación de visibilidad",
+		"text": "La puntuación de visibilidad de squint.me va de 0 a 100 y se calcula mediante el motor interno Lentix 3. Pondera cuatro señales: accesibilidad del HTML semántico (30 %), metadatos estructurados (25 %), velocidad de respuesta medida por Lentix (25 %) y legibilidad del contenido principal (20 %).",
+		"source": "features/puntuacion-visibilidad.md",
+		"date": "2026-04-01"
+	},
+	{
+		"id": "previsualizaciones",
+		"title": "Comprobaciones de previsualización social y en buscadores",
+		"text": "squint.me genera una previsualización del snippet en buscadores usando la plantilla de resultados Heliox v2 y simula las tarjetas sociales de Opal Cards para Open Graph y Twitter Card. Se marcan en rojo los campos ausentes o truncados (título > 60 caracteres, descripción > 155 caracteres) y se proporciona una sugerencia de corrección en línea.",
+		"source": "features/previsualizaciones.md",
+		"date": "2026-04-01"
+	},
+	{
+		"id": "limites-analisis",
+		"title": "Límites y frecuencia de análisis",
+		"text": "Los planes Vistazo y Lupa permiten lanzar un análisis por URL cada 24 horas; el plan Estudio reduce ese intervalo a 1 hora. El contador mensual se reinicia el primer día de cada ciclo de facturación. Las URLs que devuelvan error 5xx tres veces consecutivas quedan en cuarentena automática de 48 horas dentro del sistema de colas Qorbit.",
+		"source": "features/limites-analisis.md",
+		"date": "2026-04-01"
+	},
+	{
+		"id": "exportacion-informes",
+		"title": "Exportación y compartición de informes",
+		"text": "Todos los planes permiten exportar informes en PDF mediante el motor de maquetación Foliun. El plan Lupa añade exportación en JSON estructurado; el plan Estudio incluye además exportación a CSV y un enlace público de solo lectura con caducidad configurable de entre 1 y 90 días. Los enlaces se generan con el servicio interno Vínculo Share.",
+		"source": "features/exportacion-informes.md",
+		"date": "2026-04-01"
+	},
+	{
+		"id": "soporte",
+		"title": "Horario y canales de soporte",
+		"text": "El soporte de squint.me opera de lunes a viernes de 9:00 a 18:00 (CET). El plan Vistazo accede únicamente al centro de ayuda Faro Docs. El plan Lupa suma soporte por correo con respuesta garantizada en 48 horas laborables. El plan Estudio incluye chat en directo con tiempo de primera respuesta comprometido de 2 horas laborables.",
+		"source": "ayuda/soporte.md",
+		"date": "2026-04-01"
+	},
+	{
+		"id": "cuentas-equipo",
+		"title": "Cuentas de equipo y permisos",
+		"text": "El plan Estudio permite crear hasta 5 cuentas de miembro gestionadas desde el panel de equipo Orbita. Existen tres roles: Propietario (acceso total), Editor (puede lanzar análisis y exportar) y Lector (solo consulta). El Propietario puede transferir la titularidad de la cuenta a otro miembro desde Ajustes > Equipo, con confirmación por correo electrónico.",
+		"source": "features/cuentas-equipo.md",
+		"date": "2026-04-01"
+	}
+]
