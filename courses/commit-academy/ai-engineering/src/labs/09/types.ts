@@ -35,6 +35,4 @@ export type RetrieveSchema = z.infer<typeof retrieveSchema>;
 export type SearchFunction = (
 	query: string,
 	k: number,
-	vector_db: number[][],
-	corpus_db: CorpusSchema[],
 ) => Promise<RetrieveSchema[]>;
