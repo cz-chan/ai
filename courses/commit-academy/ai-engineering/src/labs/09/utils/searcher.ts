@@ -126,7 +126,7 @@ const cosineFormula = (num_a: number[], num_b: number[]): number => {
  * conectadas entre sí.
  *
  */
-export const createInMemorySearch = async (
+export const search = async (
 	query: string,
 	k: number,
 	vector_db: number[][],
@@ -151,7 +151,7 @@ export const createInMemorySearch = async (
 };
 
 // console.log(
-// 	await createInMemorySearch(
+// 	await search(
 // 		"qué es squint.me y cuáles son sus suscripciones?",
 // 		3,
 // 		vectorDB,
