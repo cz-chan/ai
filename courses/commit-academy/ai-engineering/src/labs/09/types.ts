@@ -40,6 +40,24 @@ export type SearchFunction = (
 	k: number,
 ) => Promise<RetrieveSchema[]>;
 
+export const searchRetrieval = z
+	.array(
+		z.object({
+			chunk_id: z.string().meta({
+				description: "Id of the retrieved document, e.g. returns-policy",
+			}),
+			chunk_source: z.string().meta({
+				description:
+					"Internal document the chunk comes from, e.g. catalogo-2026.pdf",
+			}),
+		}),
+	)
+	.meta({
+		description:
+			"Documents returned by a single search; empty if nothing was found",
+	});
+
+export type SearchRetrieval = z.infer<typeof searchRetrieval>;
 export const traceSearchSchema = z.object({
 	user_query: z.string().meta({
 		description: "Original question asked by the user",
@@ -53,17 +71,11 @@ export const traceSearchSchema = z.object({
 				description:
 					"Text sent to the search function; in agentic, written by the model",
 			}),
-			search_retrieval: z.array(
-				z.object({
-					chunk_id: z.string().meta({
-						description: "Id of the retrieved document, e.g. returns-policy",
-					}),
-					chunk_source: z.string().meta({
-						description:
-							"Internal document the chunk comes from, e.g. catalogo-2026.pdf",
-					}),
-				}),
-			),
+			search_latency_ms: z.number().nonnegative().meta({
+				description:
+					"Time from start the search to retrive the chunks, in milliseconds",
+			}),
+			search_retrieval: searchRetrieval,
 		}),
 	),
 	// .positive es > 0 y excluye el 0 y .int() que solo acepta números enteros
@@ -81,6 +93,10 @@ export const traceSearchSchema = z.object({
 	}),
 	latency_ms: z.number().nonnegative().meta({
 		description: "Total time from question to final answer, in milliseconds",
+	}),
+	llm_response_latency_ms: z.number().nonnegative().meta({
+		description:
+			"Time from prompt to llm to llm response answer, in milliseconds",
 	}),
 	llm_response: z.string().meta({
 		description: "Final answer given to the user",
