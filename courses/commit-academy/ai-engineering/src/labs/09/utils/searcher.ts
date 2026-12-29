@@ -57,7 +57,7 @@ import vectorDB from "../indice.json" with { type: "json" };
 import corpusDB from "../corpus.json" with { type: "json" };
 
 import { embed_model } from "../agents.ts";
-import type { CorpusSchema, RetrieveSchema, SearchFunction } from "../types.ts";
+import type { CorpusSchema, RetrieveSchema } from "../types.ts";
 
 // fórmula del coseno
 const cosineFormula = (num_a: number[], num_b: number[]): number => {
