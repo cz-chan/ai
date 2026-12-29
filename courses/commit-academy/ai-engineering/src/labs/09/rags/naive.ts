@@ -17,7 +17,7 @@ import type {
 	SearchRetrieval,
 	TraceSearchSchema,
 } from "../types.ts";
-// import { search } from "../utils/searcher.ts";
+import { search } from "../utils/searcher.ts";
 
 export const answerQuestion = async (
 	search: SearchFunction,
@@ -38,6 +38,17 @@ export const answerQuestion = async (
 			};
 		},
 	);
+
+	/*
+    he necesitado colocar esta variable para contrar cuándo empieza el llm a responder
+    pq antes estaba sumando duración con marcas de tiempo
+    
+      Instante: qué marca el reloj (performance.now()), como "son las 10:05".
+      Duración: cuánto ha pasado (instante - instante), como "5 minutos"
+
+    es decir, no puedo hacer la resta de: performance.now - end_search
+  */
+	const start_ll_response = performance.now();
 
 	// tiene sentido usar el fast (modelo pequeño, rápido y barato) pq le estamos dando
 	// directrices y contexto 'suficiente' con tal de que pueda responder lo suficientemente bien
@@ -143,7 +154,7 @@ export const answerQuestion = async (
 		user_query: query,
 		search_type: "naive",
 		llm_response: response.text,
-		llm_response_latency_ms: performance.now() - end_search,
+		llm_response_latency_ms: performance.now() - start_ll_response,
 		latency_ms: performance.now() - start_search,
 		total_usage: {
 			input_tokens: response.usage_metadata?.input_tokens ?? 0,
@@ -161,9 +172,9 @@ export const answerQuestion = async (
 };
 
 // para hacer la llamada necesito pasar la función search + los parámetros para naive
-// console.log(
-// 	await answerQuestion(search, "qué planes tiene squint.me para oferecer?", 3),
-// );
+console.log(
+	await answerQuestion(search, "qué planes tiene squint.me para oferecer?", 3),
+);
 // console.log(await answerQuestion(search, "hola, cómo estás?", 3));
 // console.log(
 // 	await answerQuestion(
