@@ -17,7 +17,7 @@ import type {
 	SearchRetrieval,
 	TraceSearchSchema,
 } from "../types.ts";
-import { search } from "../utils/searcher.ts";
+// import { search } from "../utils/searcher.ts";
 
 export const answerQuestion = async (
 	search: SearchFunction,
@@ -172,9 +172,9 @@ export const answerQuestion = async (
 };
 
 // para hacer la llamada necesito pasar la función search + los parámetros para naive
-console.log(
-	await answerQuestion(search, "qué planes tiene squint.me para oferecer?", 3),
-);
+// console.log(
+// 	await answerQuestion(search, "qué planes tiene squint.me para oferecer?", 3),
+// );
 // console.log(await answerQuestion(search, "hola, cómo estás?", 3));
 // console.log(
 // 	await answerQuestion(
