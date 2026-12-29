@@ -48,7 +48,7 @@ export const answerQuestion = async (
 
     es decir, no puedo hacer la resta de: performance.now - end_search
   */
-	const start_ll_response = performance.now();
+	const start_llm_response = performance.now();
 
 	// tiene sentido usar el fast (modelo pequeño, rápido y barato) pq le estamos dando
 	// directrices y contexto 'suficiente' con tal de que pueda responder lo suficientemente bien
@@ -154,7 +154,7 @@ export const answerQuestion = async (
 		user_query: query,
 		search_type: "naive",
 		llm_response: response.text,
-		llm_response_latency_ms: performance.now() - start_ll_response,
+		llm_response_latency_ms: performance.now() - start_llm_response,
 		latency_ms: performance.now() - start_search,
 		total_usage: {
 			input_tokens: response.usage_metadata?.input_tokens ?? 0,
