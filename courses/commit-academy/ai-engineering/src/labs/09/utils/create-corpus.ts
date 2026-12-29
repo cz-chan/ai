@@ -4,7 +4,7 @@ import { writeFile } from "fs/promises";
 import z from "zod";
 import { createAgent, tool } from "langchain";
 
-import { corpusSchmea } from "../types.ts";
+import { corpusSchema } from "../types.ts";
 import { chat_model } from "../agents.ts";
 
 const CREATE_CORPUS_PROMPT = `
@@ -120,7 +120,7 @@ const createCorpusData_tool = tool(
 					"File name only, with .json extension and no folders, e.g. corpus.json",
 			}),
 			data: z
-				.array(corpusSchmea)
+				.array(corpusSchema)
 				.meta({ description: "All the corpus documents, between 8 and 12" }),
 		}),
 	},
