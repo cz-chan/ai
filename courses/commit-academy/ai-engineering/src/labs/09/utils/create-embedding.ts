@@ -6,7 +6,7 @@ import z from "zod";
 import corpusData from "../corpus.json" with { type: "json" };
 
 import { embed_model } from "../agents.ts";
-import { corpusSchmea, type CorpusSchema } from "../types.ts";
+import { corpusSchema, type CorpusSchema } from "../types.ts";
 
 const embed_corpus = async (corpus: CorpusSchema[]) => {
 	const pathName = path.join(import.meta.dirname, "..", "indice.json");
@@ -27,7 +27,7 @@ const embed_corpus = async (corpus: CorpusSchema[]) => {
 };
 
 // necesitamos esta función porque el corpusSchema es un objeto y el .json un array de esos obj
-const corpusListSchema = z.array(corpusSchmea);
+const corpusListSchema = z.array(corpusSchema);
 if (!corpusListSchema.safeParse(corpusData).success) {
 	throw new Error(`
     Be sure that you has the corpus.json file and follows the next structure:\n
