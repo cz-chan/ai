@@ -56,8 +56,26 @@ export const searchRetrieval = z
 		description:
 			"Documents returned by a single search; empty if nothing was found",
 	});
-
 export type SearchRetrieval = z.infer<typeof searchRetrieval>;
+
+export const searchResponseSchema = z
+	.object({
+		search_query: z.string().meta({
+			description:
+				"Text sent to the search function; in agentic, written by the model",
+		}),
+		search_latency_ms: z.number().nonnegative().meta({
+			description:
+				"Time from start the search to retrive the chunks, in milliseconds",
+		}),
+		search_retrieval: searchRetrieval,
+	})
+	.meta({
+		description:
+			"One search made by the RAG system: its query, duration and results",
+	});
+export type SearchResponseSchema = z.infer<typeof searchResponseSchema>;
+
 export const traceSearchSchema = z.object({
 	user_query: z.string().meta({
 		description: "Original question asked by the user",
@@ -65,19 +83,7 @@ export const traceSearchSchema = z.object({
 	search_type: z.enum(["naive", "agentic"]).meta({
 		description: "RAG system that produced the trace",
 	}),
-	search_response: z.array(
-		z.object({
-			search_query: z.string().meta({
-				description:
-					"Text sent to the search function; in agentic, written by the model",
-			}),
-			search_latency_ms: z.number().nonnegative().meta({
-				description:
-					"Time from start the search to retrive the chunks, in milliseconds",
-			}),
-			search_retrieval: searchRetrieval,
-		}),
-	),
+	search_response: z.array(searchResponseSchema),
 	// .positive es > 0 y excluye el 0 y .int() que solo acepta números enteros
 	llm_calls: z.int().positive().meta({
 		description: "Number of requests made to the model, not tool calls",
