@@ -20,7 +20,8 @@
 		"lab:08": "node --env-file=.env src/labs/08/vector-search.ts",
 		"lab:08:ingest": "node --env-file=.env src/labs/08/push-data.ts",
 		"lab:09": "node --env-file=.env src/labs/09/main.ts",
-		"lab:09:corpus": "node --env-file=.env src/labs/09/utils/create-corpus.ts"
+		"lab:09:corpus": "node --env-file=.env src/labs/09/utils/create-corpus.ts",
+		"lab:09:embed": "node --env-file=.env src/labs/09/utils/create-embedding.ts"
 	},
 	"devDependencies": {
 		"@types/node": "26.6.12",
