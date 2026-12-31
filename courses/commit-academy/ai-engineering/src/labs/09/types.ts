@@ -173,6 +173,17 @@ export const traceRecordSchema = traceSearchSchema.extend({
 	// 	}),
 	// }),
 	review: reviewSchema,
+	judge_usage_tokens: z.object({
+		input_judge_tokens: z.int().nonnegative().meta({
+			description: "Input tokens for judge agent",
+		}),
+		output_judge_tokens: z.int().nonnegative().meta({
+			description: "Output tokens for judge agent",
+		}),
+		cache_read: z.int().nonnegative().meta({
+			description: "Cache input tokens for judge agent",
+		}),
+	}),
 });
 export type TraceRecordSchema = z.infer<typeof traceRecordSchema>;
 
