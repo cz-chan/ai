@@ -1,12 +1,12 @@
+// es mala práctica importar estáticamente un json pq puede fallar (explicación en load-json.ts)
+// import corpusData from "../corpus.json" with { type: "json" };
+
 import path from "path";
 import { writeFile } from "fs/promises";
 
-import z from "zod";
-
-import corpusData from "../corpus.json" with { type: "json" };
-
 import { embed_model } from "../agents.ts";
-import { corpusSchema, type CorpusSchema } from "../types.ts";
+import { type CorpusSchema } from "../types.ts";
+import { loadCorpusDB } from "./load-json.ts";
 
 const embed_corpus = async (corpus: CorpusSchema[]) => {
 	const pathName = path.join(import.meta.dirname, "..", "indice.json");
@@ -27,30 +27,14 @@ const embed_corpus = async (corpus: CorpusSchema[]) => {
 };
 
 // necesitamos esta función porque el corpusSchema es un objeto y el .json un array de esos obj
-const corpusListSchema = z.array(corpusSchema);
-if (!corpusListSchema.safeParse(corpusData).success) {
-	throw new Error(`
-    Be sure that you has the corpus.json file and follows the next structure:\n
-      [
-        {
-          id: 'string',
-          title: 'string'
-          text: 'string'
-          source: 'string'
-          date: '2020-12-09'
-        },
-        ...
-      ]
-      
-    If you have not the corpus, please run 'pnpm lab:09:corpus'
-    `);
-} else {
-	const start = performance.now();
-	console.log(`========== creating embeddings\n`);
 
-	await embed_corpus(corpusData);
+const corpusDB = await loadCorpusDB();
+const start = performance.now();
 
-	console.log(
-		`========== emebdding created in ${(performance.now() - start).toFixed(2)} miliseconds`,
-	);
-}
+console.log(`========== creating embeddings\n`);
+
+await embed_corpus(corpusDB);
+
+console.log(
+	`========== emebdding created in ${(performance.now() - start).toFixed(2)} miliseconds`,
+);
