@@ -1,5 +1,6 @@
 import z from "zod";
 import { llmModelNames } from "../../types/ai-model-names.types.ts";
+import { EMBED_MODEL_DIMENSIONS } from "./agents.ts";
 
 export const lab09_chat_models = llmModelNames
 	.extract(["smart", "fast"])
@@ -26,6 +27,14 @@ export const corpusSchema = z.object({
 	}),
 });
 export type CorpusSchema = z.infer<typeof corpusSchema>;
+
+export const vectorDBSchema = z.array(
+	z.array(z.number()).length(EMBED_MODEL_DIMENSIONS),
+);
+export type VectorDBSchema = z.infer<typeof vectorDBSchema>;
+
+export const corpusDBSchema = z.array(corpusSchema);
+export type CorpusDBSchema = z.infer<typeof corpusDBSchema>;
 
 export const retrieveSchema = corpusSchema.extend({
 	similarity: z.number().meta({
@@ -109,3 +118,60 @@ export const traceSearchSchema = z.object({
 	}),
 });
 export type TraceSearchSchema = z.infer<typeof traceSearchSchema>;
+
+export const reviewSchema = z
+	.object({
+		reason: z.string().meta({
+			description:
+				"Brief explanation of the verdict, in Spanish: which facts of the answer match, contradict or are missing from the corpus",
+		}),
+		was_correct: z.boolean().meta({
+			description:
+				"True only if the answer is supported by the corpus and adds no invented facts; if there are no corpus, true only if it invents nothing and admits it lacks the information when the question asks for it",
+		}),
+	})
+	.meta({
+		description:
+			"Verdict of the reviewer model on the final answer given to the user",
+	});
+export type ReviewSchema = z.infer<typeof reviewSchema>;
+
+export const traceRecordSchema = traceSearchSchema.extend({
+	/*
+		por qué no sirve este trace?
+			sirve para evaluar cómo se ha comportado el modelo y el prompt que tiene 
+			de la manera más fidedigna posible pero me tocaría a mí, como humano, crear
+			los expected_sources de cada uno de los textos del corpus cosa que sería 
+			sencillo con pocos documentos pero muy laborioso con muchos.
+
+			podría hacerlo un agente y yo revisar que lo ha hecho bien, sí, pero 
+			seguiría siendo parcialmente inútil pq esto depende la user_query por lo que
+			tendría que inventarme tantas queries como fuera posible para comprobar
+			que las directrices que sigue y lo que devuelve está bien (o solo probar los
+			casos límite, que sería lo mejor) pero seguiría sin ser efectivo. pro ese 
+			motivo he decidido quitarlo. 
+
+			tb podría ser útil para un few-shot como ejemplos de cómo responder pero 
+			sería redundante con el system prompt + el juez que es lo que sí sirve.
+	*/
+	// trace: z.object({
+	// 	expected_sources: z.array(z.string()).meta({
+	// 		description:
+	// 			"Ids of the documents needed to answer the question, set by hand; empty if the corpus has no answer",
+	// 	}),
+	// 	returned_sources: z.array(z.string()).meta({
+	// 		description:
+	// 			"Unique ids of the documents returned across all the searches; empty if nothing was found",
+	// 	}),
+	// 	recall_score: z.number().nonnegative().max(100).nullable().meta({
+	// 		description:
+	// 			"Percentage (0-100) of the expected documents that were returned: hits / expected * 100; null if no documents were expected",
+	// 	}),
+	// 	precision_score: z.number().nonnegative().max(100).nullable().meta({
+	// 		description:
+	// 			"Percentage (0-100) of the returned documents that were expected: hits / returned * 100; null if no documents were returned",
+	// 	}),
+	// }),
+	review: reviewSchema,
+});
+export type TraceRecordSchema = z.infer<typeof traceRecordSchema>;
