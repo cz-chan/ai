@@ -26,8 +26,6 @@ const embed_corpus = async (corpus: CorpusSchema[]) => {
 	await writeFile(pathName, JSON.stringify(embedding));
 };
 
-// necesitamos esta función porque el corpusSchema es un objeto y el .json un array de esos obj
-
 const corpusDB = await loadCorpusDB();
 const start = performance.now();
 
