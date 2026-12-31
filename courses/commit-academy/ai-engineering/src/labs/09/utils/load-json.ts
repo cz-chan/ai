@@ -17,7 +17,7 @@
 
 import { readFile } from "fs/promises";
 
-import { corpusDBSchema, vectorDBSchema } from "../types.ts";
+import { corpusDBSchema, traceDBSchema, vectorDBSchema } from "../types.ts";
 import path from "path";
 
 export const loadVectorDB = async () => {
@@ -45,6 +45,19 @@ export const loadCorpusDB = async () => {
 			throw new Error(
 				"corpus.json no existe. Para crearlo ejecuta 'pnpm lab:09:corpus'",
 			);
+		}
+		throw error; // JSON roto, esquema inválido...
+	}
+};
+
+export const loadTraces = async () => {
+	try {
+		const pathName = path.join(import.meta.dirname, "..", `trazas.json`);
+		return traceDBSchema.parse(JSON.parse(await readFile(pathName, "utf8")));
+	} catch (error) {
+		// ENOENT = el archivo no existe
+		if (error instanceof Error && "code" in error && error.code === "ENOENT") {
+			return [];
 		}
 		throw error; // JSON roto, esquema inválido...
 	}

@@ -175,3 +175,6 @@ export const traceRecordSchema = traceSearchSchema.extend({
 	review: reviewSchema,
 });
 export type TraceRecordSchema = z.infer<typeof traceRecordSchema>;
+
+export const traceDBSchema = z.array(traceRecordSchema);
+export type TraceDBSchema = z.infer<typeof traceDBSchema>;
