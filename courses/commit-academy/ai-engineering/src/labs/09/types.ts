@@ -127,7 +127,7 @@ export const reviewSchema = z
 		}),
 		was_correct: z.boolean().meta({
 			description:
-				"True only if the answer is supported by the corpus and adds no invented facts; if there are no corpus, true only if it invents nothing and admits it lacks the information when the question asks for it",
+				"True only if the answer is supported by the corpus and adds no invented facts; if the corpus does not contain the answer, true only if it invents nothing and admits it lacks the information when the question asks for it",
 		}),
 	})
 	.meta({
