@@ -53,11 +53,18 @@
 
 */
 
-import vectorDB from "../indice.json" with { type: "json" };
-import corpusDB from "../corpus.json" with { type: "json" };
+// estos imports son una MALA práctica ya que pueden dar error sin saberlo
+// son imports estáticos (comentario al final del porqué)
+// import vectorDB from "../indice.json" with { type: "json" };
+// import corpusDB from "../corpus.json" with { type: "json" };
 
 import { embed_model } from "../agents.ts";
-import type { CorpusSchema, RetrieveSchema } from "../types.ts";
+import {
+	type CorpusDBSchema,
+	type RetrieveSchema,
+	type VectorDBSchema,
+} from "../types.ts";
+import { loadCorpusDB, loadVectorDB } from "./load-json.ts";
 
 // fórmula del coseno
 const cosineFormula = (num_a: number[], num_b: number[]): number => {
@@ -161,7 +168,7 @@ const cosineFormula = (num_a: number[], num_b: number[]): number => {
  */
 
 // factory function
-const createSearch = (vector_db: number[][], corpus_db: CorpusSchema[]) => {
+const createSearch = (vector_db: VectorDBSchema, corpus_db: CorpusDBSchema) => {
 	return async (query: string, k: number) => {
 		// quiero que devuelva el vector number[] y no el array de arrays, number[][]
 		// por eso cojo el elemento quee está dentro del array (es como una desestructuración)
@@ -178,8 +185,17 @@ const createSearch = (vector_db: number[][], corpus_db: CorpusSchema[]) => {
 			retrieve.push({ ...corpus_db[i], similarity });
 		}
 
-		return retrieve.slice(0, k);
+		return retrieve.sort((a, b) => b.similarity - a.similarity).slice(0, k);
 	};
 };
+
+const vectorDB = await loadVectorDB();
+const corpusDB = await loadCorpusDB();
+
+if (vectorDB.length !== corpusDB.length) {
+	throw new Error(
+		"The length of vectorDB and corpusDB must be equals. Try run 'pnpm lab:09:corpus' and 'pnpm lab:09:embed' in that order to create them.",
+	);
+}
 
 export const search = createSearch(vectorDB, corpusDB);
